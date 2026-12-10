@@ -11,7 +11,7 @@ export default function Projects() {
       <header className="case-head">
         <p className="eyebrow">Projects</p>
         <h1>Research and software</h1>
-        <p className="paper-dek">One study, four builds.</p>
+        <p className="paper-dek">One study, {projects.length} builds.</p>
       </header>
       <ul className="index-list">
         <li>

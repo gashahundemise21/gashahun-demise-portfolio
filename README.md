@@ -42,7 +42,7 @@ No contact service, credentials, backend database, or owner dashboard is require
 
 ## Dependency audit
 
-Production-only audit: zero reported vulnerabilities on 9 October 2026. Full audit reports five high findings through the development-only Next.js ESLint → fast-glob → micromatch → braces chain. GHSA-vfj7-8cjw-p6xm has no patched braces release. It concerns deeply nested glob patterns; the portfolio does not accept visitor-supplied glob patterns. Recheck this advisory when updating development dependencies.
+Production-only audit: zero reported vulnerabilities on 10 December 2026 (Next.js 16.5.1). The full audit on the same date reports 9 findings (7 moderate, 1 high, 1 critical), all in development-only lint tooling (typescript-eslint, minimatch, cross-spawn, zod) that is never shipped to visitors; `npm audit fix` lists non-breaking fixes. Recheck when updating development dependencies.
 
 Browser QA: start the production server, set `PORTFOLIO_QA_OUTPUT` to an existing screenshots directory, then run `npm run test:browser`. Uses installed Chrome with Playwright and axe-core.
 

@@ -36,3 +36,17 @@ Sources used for this version:
 - **Hope Lounge.** Resume, plus the project's own system documentation (March 2026) for the architecture. `Gosa5497/qr_menu` is now private and `hopeloungemenu.com` serves a cPanel default page, so neither is linked. The 50% staffing figure is shown as the owner's own reported figure.
 - **SaaSForge / TaskFlow.** Public repositories; listed as "other public code" with modest claims. SaaSForge commits are authored by a generic assistant identity, so no individual engineering claims are made beyond the repository's contents.
 - **Not used:** dataset photographs and Grad-CAM images (institutional research data; publication not confirmed), the owner's profile photo, the phone number.
+
+## Resume update — 10 December 2026
+
+Source: the owner's `Gashahun_Demise_resume_latest.pdf` (24 November 2026, three pages), supplied for this update. Its roles, dates, education and project list agree with the 29 October sources.
+
+Added from the resume:
+
+- **Experience.** Tensium, AI/ML Engineer – RL Environment Development (contract, 2026 – present) and AfterQuery, AI Research & Evaluation Specialist (contract, 2026). One more EAII duty (reproducible development through dataset validation, performance analysis and experiment records).
+- **Projects.** Automated Evaluation and Monitoring Dashboard (Jun 2025 – present) and Python Automation and Data Validation Toolkit, both without public links. Their "up to 30%" response-time figure and Hope Lounge's "over 85%" monitoring and reporting figure, plus the internship chatbot's "estimated 50%", are shown as the owner's own figures.
+- **Certification.** Full-Stack Development, WabiSkills (Yomtech Global's educational platform), Sep 2026. Dates added to both certifications.
+- **Skills.** AI evaluation (RL environments, graders, benchmarks, rubrics, adversarial evaluation), Vite, Tailwind CSS, Node.js/Express, PyTest, Jest and Postman.
+- **Positioning.** Headline follows the resume: AI Engineer · Computer Vision Researcher · Software Developer.
+
+Withheld at the owner's request (10 December 2026): the AgriScan/enset results, dataset size and accuracy figures listed in the resume stay off the site until the paper is public (the content test now also blocks `97.5`). The resume PDF stays on request by email, since it carries the phone number and those figures. Task details from contract work beyond the resume's own wording are not published.

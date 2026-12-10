@@ -10,7 +10,7 @@ test('unpublished research reveals no results or dataset details', () => {
   const enset = content.slice(content.indexOf('export const enset'), content.indexOf('// Software projects'));
   assert.match(enset, /Unpublished/);
   // Manuscript figures must stay out of the public source until the paper is out.
-  for (const v of ['95.42', '0.63', '7,545', '7545', '695803', '696k', '97.08', '1.37', '510', 'MobileNetV3', 'Gurage']) assert.ok(!source.includes(v), v);
+  for (const v of ['95.42', '97.5', '0.63', '7,545', '7545', '695803', '696k', '97.08', '1.37', '510', 'MobileNetV3', 'Gurage']) assert.ok(!source.includes(v), v);
   assert.doesNotMatch(source, /href="\/research"/);
 });
 
