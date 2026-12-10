@@ -12,7 +12,7 @@ export const metadata = { alternates: { canonical: '/' } };
 
 const highlights = [
   ['Computer vision', 'Image classification and analysis for agriculture.'],
-  ['Machine learning', 'Careful data preparation and reliable model evaluation.'],
+  ['AI evaluation', 'RL environments, graders and benchmarks for frontier models.'],
   ['Software engineering', 'Web applications built with React, Django and FastAPI.'],
 ] as const;
 
@@ -25,7 +25,7 @@ const personSchema = {
   jobTitle: 'Computer Vision Researcher',
   worksFor: { '@type': 'Organization', name: 'Ethiopian Artificial Intelligence Institute' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Addis Ababa Science and Technology University' },
-  knowsAbout: ['Computer vision', 'Machine learning', 'Deep learning', 'Model evaluation', 'Software engineering'],
+  knowsAbout: ['Computer vision', 'Machine learning', 'Deep learning', 'Model evaluation', 'Reinforcement learning environments', 'AI benchmark design', 'Software engineering'],
   sameAs: [profile.github, profile.linkedin],
 };
 
@@ -54,7 +54,8 @@ export default function Home() {
             <p className="tagline">Building reliable computer vision and machine learning systems</p>
             <p className="intro">
               I am a computer vision researcher at the Ethiopian Artificial Intelligence Institute. I develop machine learning
-              models for real-world problems and the software that brings them to users.
+              models for real-world problems and the software that brings them to users. On contract, I build the RL environments
+              and benchmarks that frontier AI models are trained and tested on.
             </p>
             <ul className="highlights" aria-label="Highlights">
               {highlights.map(([title, text]) => (
@@ -69,7 +70,7 @@ export default function Home() {
           <aside className="profile-card" aria-label="Profile details">
             <dl>
               <div><dt><MapPin size={13} aria-hidden="true" />Location</dt><dd>{profile.location}</dd></div>
-              <div><dt><Briefcase size={13} aria-hidden="true" />Currently</dt><dd>Computer Vision Researcher, <a className="inline-link" href="https://aii.et/Home" target="_blank" rel="noopener noreferrer">EAII</a></dd></div>
+              <div><dt><Briefcase size={13} aria-hidden="true" />Currently</dt><dd>Computer Vision Researcher, <a className="inline-link" href="https://aii.et/Home" target="_blank" rel="noopener noreferrer">EAII</a><br />AI/ML Engineer (contract), Tensium</dd></div>
               <div><dt><Mail size={13} aria-hidden="true" />Email</dt><dd><a href={'mailto:' + profile.email}>{profile.email}</a></dd></div>
               <div><dt><Github size={13} aria-hidden="true" />GitHub</dt><dd><a href={profile.github} target="_blank" rel="noopener noreferrer">github.com/gashahundemise21</a></dd></div>
               <div><dt><Linkedin size={13} aria-hidden="true" />LinkedIn</dt><dd><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">linkedin.com/in/gashahun-demise</a></dd></div>
@@ -187,8 +188,8 @@ export default function Home() {
             </article>
           ))}
           <article className="edu extra">
-            <p className="edu-period">Certification</p>
-            {certifications.map(c => <h3 key={c.name}>{c.name}<span className="edu-school block">{c.issuer}</span></h3>)}
+            <p className="edu-period">Certifications</p>
+            {certifications.map(c => <h3 key={c.name}>{c.name}<span className="edu-school block">{c.issuer} · {c.date}</span></h3>)}
             <p className="edu-period lang">Languages</p>
             <p>{languages.join(' · ')}</p>
           </article>
@@ -197,7 +198,7 @@ export default function Home() {
 
       <section id="contact" className="section wrap contact">
         <SectionHead index="07" label="contact" title="Get in touch">
-          <p className="section-sub">Open to ML, computer vision and research roles.</p>
+          <p className="section-sub">Open to ML, computer vision, AI evaluation and research roles.</p>
         </SectionHead>
         <div className="contact-grid">
           <TrackedLink event="email" className="contact-email" href={'mailto:' + profile.email}>

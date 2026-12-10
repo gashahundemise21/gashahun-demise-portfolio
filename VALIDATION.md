@@ -44,3 +44,13 @@ Vercel analytics is active. The real dashboard was observed with 1 visitor and 2
 - `npm run test:browser` (installed Chrome, production server): 8 routes in light and dark with zero axe WCAG 2 A/AA / 2.1 AA violations; internal links and anchors resolve; legacy URLs return 308 to their new locations; no horizontal overflow at 360/390/768/1024 on home, research and a case study; mobile menu and Escape focus return; reduced motion; 404; skip link; OG image, sitemap, robots; no page or console errors.
 - `npm run test:metadata`: pass. Local desktop observation: CLS 0, LCP 280 ms, 16 resources (local Chrome only, not field data).
 - Screenshots reviewed at 1440 px (light and dark) and 390 px.
+
+## Resume update — 10 December 2026
+
+- Content updated from the owner's 24 November 2026 resume (see AUDIT.md): Tensium and AfterQuery experience, two new project pages, a second certification, AI-evaluation skills and positioning.
+- Next.js and eslint-config-next 16.4.3 → 16.5.1 after `npm audit --omit=dev` reported moderate advisories for next 16.0.0–16.4.4 (GHSA-mfr8-8qww-v76h, GHSA-vc7v-qv4w-wrv8, GHSA-7qx7-33qx-rqx2, GHSA-f3mh-rxg3-f5g2, GHSA-pc58-hwjq-p385, GHSA-rhh4-g77r-r9qj, GHSA-vvgp-ww4w-46vf). Production audit afterwards: 0 vulnerabilities.
+- `npm run lint`, `npm run typecheck`: pass. `npm test`: 3 content checks pass (now also blocking the resume's `97.5` study figure).
+- `npm run build`: pass, 16 static routes including `/projects/evaluation-dashboard` and `/projects/data-validation-toolkit`.
+- All public routes, the OG image and the sitemap returned 200 from the local production server.
+- `npm run test:metadata` and `npm run test:browser`: pass (8 routes in light and dark with zero axe WCAG A/AA violations, links and anchors, redirects, no overflow at 360–1024 px, mobile menu, 404, OG image, sitemap, robots, no page errors).
+- Desktop screenshots of the hero, about, experience, skills, education and a new case study were reviewed.

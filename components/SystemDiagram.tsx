@@ -20,7 +20,7 @@ export function SystemDiagram({ project, label }: { project: Project; label?: st
           </li>
         ))}
       </ol>
-      <figcaption>From the project docs. A diagram, not a screenshot.</figcaption>
+      <figcaption>Drawn from the project&apos;s documentation or resume. A diagram, not a screenshot.</figcaption>
     </figure>
   );
 }
