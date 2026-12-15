@@ -1,12 +1,13 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Mail } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Database, Gauge, Layers, Mail, ScanEye } from 'lucide-react';
 import { Github, Linkedin } from '@/components/BrandIcons';
-import { availability, capabilities, education, enset, experience, hero, process, profile, projects, signal, skills } from '@/lib/content';
+import { availability, capabilities, education, enset, experience, hero, process, profile, projects, signal, skills, toolStrip } from '@/lib/content';
 import { SoonButton } from '@/components/SoonButton';
 import { ResumeLink } from '@/components/ResumeLink';
 import { TrackedLink } from '@/components/TrackedLink';
-import { HeroMatrix } from '@/components/HeroMatrix';
-import { CardArt } from '@/components/CardArt';
+import { HeroField } from '@/components/HeroField';
+import { WorkArt } from '@/components/WorkArt';
+import { CountUp } from '@/components/CountUp';
 import { LocalTime } from '@/components/LocalTime';
 import { siteUrl } from '@/lib/site';
 
@@ -25,9 +26,14 @@ const personSchema = {
   sameAs: [profile.github, profile.linkedin],
 };
 
+const ICONS = [ScanEye, Gauge, Database, Layers];
+const TONES = ['var(--accent)', 'var(--coral)', 'var(--amber)', 'var(--blue)'];
+const pad = (n: number) => String(n).padStart(2, '0');
+const order = (i: number) => ({ '--i': i } as React.CSSProperties);
+
 function SectionHead({ id, index, label, title, accent, lede }: { id: string; index: string; label: string; title: string; accent?: string; lede?: string }) {
   return (
-    <header className="section-head">
+    <header className="section-head" data-reveal>
       <div>
         <p className="label"><span className="idx">[{index}]</span> {label}</p>
         <h2 id={id + '-title'}>{title}{accent && <> <em>{accent}</em></>}</h2>
@@ -37,15 +43,15 @@ function SectionHead({ id, index, label, title, accent, lede }: { id: string; in
   );
 }
 
-const pad = (n: number) => String(n).padStart(2, '0');
-
 export default function Home() {
   const featured = projects.filter(p => p.featured);
+  const now = experience.filter(j => j.current);
   return (
     <main id="main">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
 
       <section className="hero" aria-labelledby="hero-title">
+        <HeroField />
         <div className="wrap hero-inner">
           <div className="hero-copy">
             <p className="hero-meta">
@@ -60,37 +66,62 @@ export default function Home() {
               <a className="button secondary" href="#work">See the work <ArrowRight size={16} aria-hidden="true" /></a>
             </div>
           </div>
-          <HeroMatrix />
+          <aside className="now-card" aria-label="Currently">
+            <p className="label">Currently</p>
+            <ul>
+              {now.map(j => (
+                <li key={j.org}>
+                  <span className="now-org">{j.org}</span>
+                  <span className="now-role">{j.role}</span>
+                  <span className="now-mode">{j.mode}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="now-status"><span className="live" aria-hidden="true" />Open to ML, vision and AI-evaluation roles</p>
+          </aside>
+        </div>
+        <div className="strip" aria-hidden="true">
+          <div className="strip-track">
+            {[0, 1].map(copy => (
+              <ul key={copy}>{toolStrip.map(t => <li key={t}>{t}</li>)}</ul>
+            ))}
+          </div>
         </div>
       </section>
 
       <section id="signal" className="section wrap" aria-labelledby="signal-title">
-        <SectionHead id="signal" index="01" label="Signal" title="Track record" />
+        <SectionHead id="signal" index="01" label="Signal" title="Track record" lede="Results from shipped work, plus the frontier-AI teams I build evaluations for." />
         <ul className="stats">
-          {signal.map(s => (
-            <li key={s.label}>
-              <p className="stat-value">{s.prefix && <small>{s.prefix}</small>}{s.value}</p>
+          {signal.map((s, i) => (
+            <li key={s.label} data-reveal style={order(i)}>
+              <p className="stat-value">{s.prefix && <small>{s.prefix}</small>}<CountUp value={s.value} /></p>
+              {s.fill !== undefined
+                ? <span className="meter" aria-hidden="true"><span style={{ '--fill': s.fill } as React.CSSProperties} /></span>
+                : <span className="meter count" aria-hidden="true">{[0, 1].map(k => <span key={k} />)}</span>}
               <p className="stat-label">{s.label}</p>
               <p className="stat-source">{s.source}</p>
             </li>
           ))}
         </ul>
-        <p className="footnote">Project figures are self-reported.</p>
+        <p className="footnote" data-reveal>Project figures are self-reported.</p>
       </section>
 
       <section id="skills" className="section wrap" aria-labelledby="skills-title">
         <SectionHead id="skills" index="02" label="Capabilities" title="What I" accent="build" lede="Vision models, the tests that judge them, the data they learn from, and the apps that put them to work." />
         <ol className="cards four">
-          {capabilities.map((c, i) => (
-            <li key={c.title} className="card capability" style={{ '--tone': `var(--tone-${i})` } as React.CSSProperties}>
-              <p className="card-idx">{pad(i + 1)}</p>
-              <h3>{c.title}</h3>
-              <p>{c.text}</p>
-              <ul className="tags">{c.tags.map(t => <li key={t}>{t}</li>)}</ul>
-            </li>
-          ))}
+          {capabilities.map((c, i) => {
+            const Icon = ICONS[i];
+            return (
+              <li key={c.title} className="card capability spot" data-reveal style={{ '--tone': TONES[i], '--i': i } as React.CSSProperties}>
+                <div className="cap-top"><span className="cap-icon"><Icon size={20} aria-hidden="true" /></span><span className="card-idx">{pad(i + 1)}</span></div>
+                <h3>{c.title}</h3>
+                <p>{c.text}</p>
+                <ul className="tags">{c.tags.map(t => <li key={t}>{t}</li>)}</ul>
+              </li>
+            );
+          })}
         </ol>
-        <details className="toolkit">
+        <details className="toolkit" data-reveal>
           <summary>Full toolkit <span>{skills.reduce((n, s) => n + s.items.length, 0)} tools</span></summary>
           <dl>
             {skills.map(s => (
@@ -102,19 +133,27 @@ export default function Home() {
 
       <section id="experience" className="section wrap" aria-labelledby="experience-title">
         <SectionHead id="experience" index="03" label="Experience" title="Research and" accent="evaluation" lede="In-house research at a national AI institute, plus remote contracts on frontier-model training and evaluation." />
-        <ol className="cards four">
-          {experience.map(job => (
-            <li key={job.org} className={job.current ? 'card job current' : 'card job'}>
-              <p className="job-mode">{job.mode}{job.current && <span className="now">Now</span>}</p>
-              <h3>{job.org}</h3>
-              <p className="job-role">{job.role}</p>
-              <p>{job.summary}</p>
-              <ul className="tags">{job.tools.map(t => <li key={t}>{t}</li>)}</ul>
-              <p className="chip">{job.period}</p>
+        <ol className="timeline">
+          {experience.map((job, i) => (
+            <li key={job.org} className={job.current ? 'tl current' : 'tl'} data-reveal style={order(i)}>
+              <div className="tl-when">
+                <span className="tl-dot" aria-hidden="true" />
+                <span className="tl-period">{job.period}</span>
+                {job.current && <span className="now">Now</span>}
+              </div>
+              <div className="tl-head">
+                <h3>{job.org}</h3>
+                <p className="job-role">{job.role}</p>
+                <p className="job-mode">{job.mode}</p>
+              </div>
+              <div className="tl-body">
+                <p>{job.summary}</p>
+                <ul className="tags">{job.tools.map(t => <li key={t}>{t}</li>)}</ul>
+              </div>
             </li>
           ))}
         </ol>
-        <div id="education" className="education">
+        <div id="education" className="education" data-reveal>
           <h3 className="minor">Education &amp; certifications</h3>
           <ul>
             {education.map(e => (
@@ -132,8 +171,8 @@ export default function Home() {
       <section id="work" className="section wrap" aria-labelledby="work-title">
         <SectionHead id="work" index="04" label="Selected work" title="Shipped" accent="systems" lede="One study in preparation and five builds: client, university, tooling and open source." />
         <ol className="cards three">
-          <li id="research" className="card work research">
-            <CardArt seed="enset" tone={0} />
+          <li id="research" className="card work research spot" data-reveal style={{ '--tone': TONES[0], '--i': 0 } as React.CSSProperties}>
+            <WorkArt slug="enset" />
             <div className="work-body">
               <p className="card-idx">01 <span>{enset.kind}</span></p>
               <h3>{enset.short}</h3>
@@ -144,13 +183,13 @@ export default function Home() {
             </div>
           </li>
           {featured.map((p, i) => (
-            <li key={p.slug} className="card work">
-              <CardArt seed={p.slug} tone={i + 1} />
+            <li key={p.slug} className="card work spot" data-reveal style={{ '--tone': TONES[(i + 1) % 4], '--i': (i + 1) % 3 } as React.CSSProperties}>
+              <WorkArt slug={p.slug} />
               <div className="work-body">
                 <p className="card-idx">{pad(i + 2)} <span>{p.kind}</span></p>
                 <h3><Link className="stretch" href={'/projects/' + p.slug}>{p.name}</Link></h3>
                 <p>{p.summary}</p>
-                <p className="work-foot"><span className="chip">{p.period ?? p.credit}</span><ArrowUpRight size={18} aria-hidden="true" /></p>
+                <p className="work-foot"><span className="chip">{p.period ?? p.credit}</span><span className="work-go">Case study <ArrowUpRight size={16} aria-hidden="true" /></span></p>
               </div>
             </li>
           ))}
@@ -162,7 +201,7 @@ export default function Home() {
         <SectionHead id="process" index="05" label="Process" title="Measure first," accent="then build" />
         <ol className="steps">
           {process.map((s, i) => (
-            <li key={s.step}>
+            <li key={s.step} data-reveal style={order(i)}>
               <span className="step-dot">{pad(i + 1)}</span>
               <h3>{s.step}</h3>
               <p>{s.text}</p>
@@ -173,7 +212,7 @@ export default function Home() {
 
       <section id="contact" className="contact" aria-labelledby="contact-title">
         <div className="wrap contact-inner">
-          <div>
+          <div data-reveal>
             <p className="label"><span className="idx">[06]</span> Next step</p>
             <h2 id="contact-title">Have a model to test, or a vision problem to <em>solve</em>?</h2>
             <p className="lede">Send me the problem and what success looks like.</p>
@@ -186,7 +225,7 @@ export default function Home() {
               <TrackedLink event="linkedin" className="text-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={15} aria-hidden="true" />LinkedIn</TrackedLink>
             </div>
           </div>
-          <dl className="facts">
+          <dl className="facts" data-reveal style={order(1)}>
             {availability.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
         </div>

@@ -73,3 +73,12 @@ Vercel analytics is active. The real dashboard was observed with 1 visitor and 2
 - `npm run test:browser`: pass. All 8 routes are checked by axe in both themes (each context now asserts `data-theme` matches the system scheme), plus switching Day → Night → Day, the pressed state, and persistence across a reload.
 - `npm run test:metadata`: pass. Local desktop observation: CLS 0, LCP 88 ms.
 - Screenshots reviewed in both themes at 1440 px and in Day at 390 px.
+
+## Visual polish — 15 December 2026
+
+- Space Grotesk headings; animated hero field with a "Currently" panel; tool strip; count-up stats with tick meters; capability icons with a pointer spotlight; experience timeline; per-project card illustrations; scroll reveals with a staggered order.
+- `npm run lint`, `npm run typecheck`, `npm test` (3), `npm run build` (16 routes): pass.
+- `npm run test:browser`: pass. The suite now scrolls each page through (instantly, since the site scrolls smoothly) before running axe and taking screenshots, and checks that reduced motion shows every section without scrolling. Zero axe WCAG A/AA violations on 8 routes in both themes, and no page errors.
+- Fixed during testing: the hero canvas could read a frame timestamp a few ms before its start time, giving a negative index on the first frame. Elapsed time is now clamped at zero.
+- `npm run test:metadata`: pass. Local desktop observation: CLS 0, LCP 80 ms.
+- Screenshots reviewed in Day and Night at 1440 px and 390 px. On narrow screens the hero viewfinder is not drawn, so it never sits on the headline.

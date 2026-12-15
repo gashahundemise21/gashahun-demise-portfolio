@@ -8,6 +8,17 @@ const base = 'http://localhost:3000';
 const outputDir = process.env.PORTFOLIO_QA_OUTPUT || 'test-results';
 fs.mkdirSync(outputDir, { recursive: true });
 const axe = async page => (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) }));
+// Sections fade in as they scroll into view, so scroll each page through once before checking
+// or screenshotting it, then wait for the reveal animations to finish.
+const revealAll = async page => {
+  await page.evaluate(async () => {
+    // `instant`: the site scrolls smoothly, which would cut each jump short.
+    for (let y = 0; y <= document.documentElement.scrollHeight; y += innerHeight / 2) { scrollTo({ top: y, behavior: 'instant' }); await new Promise(r => setTimeout(r, 60)); }
+    scrollTo({ top: 0, behavior: 'instant' });
+  });
+  await page.waitForFunction(() => [...document.querySelectorAll('[data-reveal]')].every(e => e.classList.contains('in')));
+  await page.waitForTimeout(1500);
+};
 const routes = ['/', '/research', '/projects', '/projects/hope-lounge', '/projects/internship-hub', '/projects/saasforge', '/projects/taskflow', '/privacy'];
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
@@ -24,9 +35,11 @@ try {
       assert.equal(await page.locator('h1').count(), 1, 'one h1 on ' + route);
       // With no stored choice the site follows the system theme, so axe checks Day and Night.
       assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), colorScheme, 'theme follows system on ' + route);
+      await revealAll(page);
       assert.deepEqual(await axe(page), [], `axe ${colorScheme} ${route}`);
     }
     await page.goto(base, { waitUntil: 'networkidle' });
+    await revealAll(page);
     await page.screenshot({ path: `${outputDir}/desktop-${colorScheme}.png`, fullPage: true });
     await context.close();
   }
@@ -103,12 +116,15 @@ try {
       await page.waitForFunction(() => location.hash === '#experience');
       assert.equal(await page.getByRole('button', { name: 'Open navigation' }).getAttribute('aria-expanded'), 'false');
       await page.goto(base, { waitUntil: 'networkidle' });
+      await revealAll(page);
       await page.screenshot({ path: outputDir + '/mobile.png', fullPage: true });
       assert.deepEqual(await axe(page), [], 'axe mobile');
     }
   }
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(base, { waitUntil: 'networkidle' });
+  assert.equal(await page.evaluate(() => [...document.querySelectorAll('[data-reveal]')].every(e => getComputedStyle(e).opacity === '1')), true, 'reduced motion shows every section without scrolling');
   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto');
   const missing = await page.goto(base + '/missing-page');
   assert.equal(missing.status(), 404);
@@ -122,7 +138,7 @@ try {
   fs.writeFileSync(outputDir + '/opengraph.png', await image.body());
   for (const route of ['/sitemap.xml', '/robots.txt', '/icon.svg']) assert.equal((await page.request.get(base + route)).status(), 200, route);
   assert.deepEqual(errors, []);
-  console.log('PASS: 8 routes × Day/Night (system theme) with axe WCAG A/AA; theme switch and persistence; internal links and anchors; legacy redirects; resume/contact; 4 widths × 3 pages without overflow; mobile menu; reduced motion; 404; skip link; OG image; sitemap; robots; no page errors.');
+  console.log('PASS: 8 routes × Day/Night (system theme) with axe WCAG A/AA; theme switch and persistence; scroll reveal (and none under reduced motion); internal links and anchors; legacy redirects; resume/contact; 4 widths × 3 pages without overflow; mobile menu; reduced motion; 404; skip link; OG image; sitemap; robots; no page errors.');
 } finally {
   await browser.close();
 }
