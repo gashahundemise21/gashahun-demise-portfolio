@@ -4,6 +4,7 @@ import { SiteAnalytics } from '@/components/SiteAnalytics';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { siteUrl } from '@/lib/site';
+import { themeScript } from '@/lib/theme';
 import './globals.css';
 
 // Self-hosted at build time by next/font; no request to Google from visitors' browsers.
@@ -30,11 +31,21 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { themeColor: '#0d0f12', colorScheme: 'dark' };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f9fafb' },
+    { media: '(prefers-color-scheme: dark)', color: '#0d0f12' },
+  ],
+  colorScheme: 'dark light',
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={sans.variable + ' ' + mono.variable}>
+    // The theme script sets data-theme on <html> before React hydrates, hence suppressHydrationWarning.
+    <html lang="en" className={sans.variable + ' ' + mono.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <Header />

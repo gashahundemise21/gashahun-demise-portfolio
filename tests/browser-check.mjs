@@ -22,6 +22,8 @@ try {
       const response = await page.goto(base + route, { waitUntil: 'networkidle' });
       assert.equal(response.status(), 200, route);
       assert.equal(await page.locator('h1').count(), 1, 'one h1 on ' + route);
+      // With no stored choice the site follows the system theme, so axe checks Day and Night.
+      assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), colorScheme, 'theme follows system on ' + route);
       assert.deepEqual(await axe(page), [], `axe ${colorScheme} ${route}`);
     }
     await page.goto(base, { waitUntil: 'networkidle' });
@@ -33,6 +35,18 @@ try {
   const page = await context.newPage();
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(base, { waitUntil: 'networkidle' });
+
+  // Day / Night switch: flips the theme, marks the pressed button, and survives a reload.
+  const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
+  for (const [label, value] of [['Day', 'light'], ['Night', 'dark'], ['Day', 'light']]) {
+    await page.getByRole('button', { name: label, exact: true }).click();
+    assert.equal(await theme(), value, label);
+    assert.equal(await page.getByRole('button', { name: label, exact: true }).getAttribute('aria-pressed'), 'true', label + ' pressed');
+  }
+  await page.reload({ waitUntil: 'networkidle' });
+  assert.equal(await theme(), 'light', 'stored theme survives reload');
+  assert.equal(await page.getByRole('button', { name: 'Day', exact: true }).getAttribute('aria-pressed'), 'true');
+  await page.evaluate(() => localStorage.removeItem('theme'));
 
   // Contact and resume: email link present; resume is either a real PDF download or an email request.
   assert.ok(await page.locator('a[href="mailto:gashahundemise21@gmail.com"]').count() >= 1);
@@ -108,7 +122,7 @@ try {
   fs.writeFileSync(outputDir + '/opengraph.png', await image.body());
   for (const route of ['/sitemap.xml', '/robots.txt', '/icon.svg']) assert.equal((await page.request.get(base + route)).status(), 200, route);
   assert.deepEqual(errors, []);
-  console.log('PASS: 8 routes × light/dark with axe WCAG A/AA; internal links and anchors; legacy redirects; resume/contact; 4 widths × 3 pages without overflow; mobile menu; reduced motion; 404; skip link; OG image; sitemap; robots; no page errors.');
+  console.log('PASS: 8 routes × Day/Night (system theme) with axe WCAG A/AA; theme switch and persistence; internal links and anchors; legacy redirects; resume/contact; 4 widths × 3 pages without overflow; mobile menu; reduced motion; 404; skip link; OG image; sitemap; robots; no page errors.');
 } finally {
   await browser.close();
 }
