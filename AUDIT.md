@@ -50,3 +50,13 @@ Added from the resume:
 - **Positioning.** Headline follows the resume: AI Engineer · Computer Vision Researcher · Software Developer.
 
 Withheld at the owner's request (10 December 2026): the AgriScan/enset results, dataset size and accuracy figures listed in the resume stay off the site until the paper is public (the content test now also blocks `97.5`). The resume PDF stays on request by email, since it carries the phone number and those figures. Task details from contract work beyond the resume's own wording are not published.
+
+## Redesign — 15 December 2026
+
+Layout and copy rewritten after a reference portfolio the owner chose (structure only: numbered sections, a track-record row, short work cards, a process strip, an availability table). No new facts were added; everything still comes from the 10 December sources above.
+
+- **Shorter copy.** Experience is one sentence per role instead of five or six bullets. The About section, profile card and highlight tiles are folded into the hero and a four-card "What I build" section. The full skills list is kept, collapsed under "Full toolkit".
+- **Track record.** Shows the resume's own project figures (50%, over 85%, up to 30%) labelled "self-reported", plus the count of frontier-AI contracts (Tensium, AfterQuery).
+- **Availability.** "Open to" repeats the previous contact line. "Roles · Contracts · Research collaboration" and "EAT (UTC+3)" are new wording: they describe current contract work and the Addis Ababa time zone. No response-time promise is made.
+- **Unchanged rules.** The enset study still shows only its title, question and teaser. No phone number, no resume download, no private links.
+- **Visuals.** The hero matrix and the work-card dot patterns are decorative illustrations, not model output or project data.

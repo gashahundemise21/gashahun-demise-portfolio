@@ -12,7 +12,7 @@ export const metadata = {
 export default function Research() {
   return (
     <main id="main" className="case wrap narrow">
-      <p className="eyebrow">Research · coming soon</p>
+      <p className="label">Research · coming soon</p>
       <h1>{enset.question}</h1>
       <p className="paper-dek">The full study opens once the paper is published.</p>
       <Link className="button primary" href="/#research">Back to research</Link>
