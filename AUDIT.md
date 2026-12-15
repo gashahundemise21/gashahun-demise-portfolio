@@ -59,4 +59,13 @@ Layout and copy rewritten after a reference portfolio the owner chose (structure
 - **Track record.** Shows the resume's own project figures (50%, over 85%, up to 30%) labelled "self-reported", plus the count of frontier-AI contracts (Tensium, AfterQuery).
 - **Availability.** "Open to" repeats the previous contact line. "Roles · Contracts · Research collaboration" and "EAT (UTC+3)" are new wording: they describe current contract work and the Addis Ababa time zone. No response-time promise is made.
 - **Unchanged rules.** The enset study still shows only its title, question and teaser. No phone number, no resume download, no private links.
-- **Visuals.** The hero matrix and the work-card dot patterns are decorative illustrations, not model output or project data.
+- **Visuals.** The hero dot field and the work-card scenes are decorative illustrations, not model output or project data.
+
+## Visual polish — 15 December 2026
+
+The owner found the redesign plain. This pass changes presentation only; no facts, figures or claims were added.
+
+- **Hero.** An animated dot field with a moving viewfinder replaces the static matrix. A "Currently" panel lists the two current roles straight from the experience data, with the existing "open to roles" line.
+- **Motion.** A scrolling strip of tools from the existing skills list, count-up stat values, tick meters that show the same self-reported percentages (the contract count shows two ticks), icons on the capability cards, and fade-up reveals as sections scroll in.
+- **Experience.** A dated timeline replaces the four cards. Wording is unchanged.
+- **Work cards.** Each card has a small illustration of what the project is (leaf scan, QR order flow, chart, role hub, tenants, Kanban). These are drawings, not screenshots or data.

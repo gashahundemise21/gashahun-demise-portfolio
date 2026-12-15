@@ -28,10 +28,11 @@ export const hero = {
 // Track record. Project figures are the owner's own reported numbers (resume); the case studies
 // repeat them with that caveat.
 
-export const signal: { prefix?: string; value: string; label: string; source: string }[] = [
-  { value: '50%', label: 'less manual order-taking', source: 'Hope Lounge' },
-  { value: '85%+', label: 'more efficient monitoring and reporting', source: 'Hope Lounge' },
-  { prefix: 'up to', value: '30%', label: 'faster API responses', source: 'Evaluation dashboard' },
+// `fill` draws the meter under a percentage (0–1); counts have none.
+export const signal: { prefix?: string; value: string; label: string; source: string; fill?: number }[] = [
+  { value: '50%', label: 'less manual order-taking', source: 'Hope Lounge', fill: 0.5 },
+  { value: '85%+', label: 'more efficient monitoring and reporting', source: 'Hope Lounge', fill: 0.85 },
+  { prefix: 'up to', value: '30%', label: 'faster API responses', source: 'Evaluation dashboard', fill: 0.3 },
   { value: '2', label: 'frontier-AI training and evaluation contracts', source: 'Tensium · AfterQuery' },
 ];
 
@@ -60,6 +61,9 @@ export const capabilities = [
     tags: ['React', 'Next.js', 'Django REST', 'FastAPI', 'PostgreSQL', 'Docker'],
   },
 ];
+
+// The scrolling tool strip under the hero: a short pick from `skills`.
+export const toolStrip = ['Python', 'TensorFlow', 'Keras', 'OpenCV', 'TensorFlow Lite', 'scikit-learn', 'Grad-CAM', 'RL environments', 'Deterministic graders', 'Docker', 'FastAPI', 'Django REST', 'React', 'Next.js', 'TypeScript', 'PostgreSQL', 'PyTest', 'CI/CD'];
 
 export const process = [
   { step: 'Define', text: 'Agree what “working” means: the metric, the failure cases, the data it has to handle.' },

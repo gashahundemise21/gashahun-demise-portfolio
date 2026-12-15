@@ -1,14 +1,16 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Inter, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
 import { SiteAnalytics } from '@/components/SiteAnalytics';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { Effects } from '@/components/Effects';
 import { siteUrl } from '@/lib/site';
 import { themeScript } from '@/lib/theme';
 import './globals.css';
 
 // Self-hosted at build time by next/font; no request to Google from visitors' browsers.
 const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+const display = Space_Grotesk({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-display', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500', '700'], variable: '--font-mono', display: 'swap' });
 
 const title = 'Gashahun Demise | AI Engineer & Computer Vision Researcher';
@@ -42,7 +44,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // The theme script sets data-theme on <html> before React hydrates, hence suppressHydrationWarning.
-    <html lang="en" className={sans.variable + ' ' + mono.variable} suppressHydrationWarning>
+    <html lang="en" className={[sans.variable, display.variable, mono.variable].join(' ')} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
@@ -51,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         {children}
         <Footer />
+        <Effects />
         <SiteAnalytics enabled={process.env.VERCEL === '1'} />
       </body>
     </html>
