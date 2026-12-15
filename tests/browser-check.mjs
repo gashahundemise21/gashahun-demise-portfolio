@@ -19,6 +19,9 @@ const revealAll = async page => {
   await page.waitForFunction(() => [...document.querySelectorAll('[data-reveal]')].every(e => e.classList.contains('in')));
   await page.waitForTimeout(1500);
 };
+// Unpublished study figures: content.test.mjs keeps them out of the source; this also checks the
+// rendered pages, where generated markup (e.g. SVG coordinates) could reproduce them.
+const withheld = ['95.42', '97.5', '0.63', '7,545', '7545', '695803', '696k', '97.08', '1.37', '510', 'MobileNetV3', 'Gurage'];
 const routes = ['/', '/research', '/projects', '/projects/hope-lounge', '/projects/internship-hub', '/projects/saasforge', '/projects/taskflow', '/privacy'];
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
@@ -35,6 +38,8 @@ try {
       assert.equal(await page.locator('h1').count(), 1, 'one h1 on ' + route);
       // With no stored choice the site follows the system theme, so axe checks Day and Night.
       assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), colorScheme, 'theme follows system on ' + route);
+      const html = await page.content();
+      for (const v of withheld) assert.ok(!html.includes(v), `withheld "${v}" rendered on ${route}`);
       await revealAll(page);
       assert.deepEqual(await axe(page), [], `axe ${colorScheme} ${route}`);
     }
@@ -138,7 +143,7 @@ try {
   fs.writeFileSync(outputDir + '/opengraph.png', await image.body());
   for (const route of ['/sitemap.xml', '/robots.txt', '/icon.svg']) assert.equal((await page.request.get(base + route)).status(), 200, route);
   assert.deepEqual(errors, []);
-  console.log('PASS: 8 routes × Day/Night (system theme) with axe WCAG A/AA; theme switch and persistence; scroll reveal (and none under reduced motion); internal links and anchors; legacy redirects; resume/contact; 4 widths × 3 pages without overflow; mobile menu; reduced motion; 404; skip link; OG image; sitemap; robots; no page errors.');
+  console.log('PASS: 8 routes × Day/Night (system theme) with axe WCAG A/AA; theme switch and persistence; scroll reveal (and none under reduced motion); withheld figures absent from rendered pages; internal links and anchors; legacy redirects; resume/contact; 4 widths × 3 pages without overflow; mobile menu; reduced motion; 404; skip link; OG image; sitemap; robots; no page errors.');
 } finally {
   await browser.close();
 }

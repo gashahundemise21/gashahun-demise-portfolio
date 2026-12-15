@@ -82,3 +82,4 @@ Vercel analytics is active. The real dashboard was observed with 1 visitor and 2
 - Fixed during testing: the hero canvas could read a frame timestamp a few ms before its start time, giving a negative index on the first frame. Elapsed time is now clamped at zero.
 - `npm run test:metadata`: pass. Local desktop observation: CLS 0, LCP 80 ms.
 - Screenshots reviewed in Day and Night at 1440 px and 390 px. On narrow screens the hero viewfinder is not drawn, so it never sits on the headline.
+- After deploy, a scan of the live HTML found `97.5`, `1.37` and `510` inside unrounded SVG coordinates in the card illustrations (not the study figures). Coordinates are now rounded to one decimal, and `test:browser` checks every rendered route for the withheld strings, not just the source.
