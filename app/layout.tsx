@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { JetBrains_Mono } from 'next/font/google';
+import { Inter, JetBrains_Mono } from 'next/font/google';
 import { SiteAnalytics } from '@/components/SiteAnalytics';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -7,20 +7,22 @@ import { siteUrl } from '@/lib/site';
 import './globals.css';
 
 // Self-hosted at build time by next/font; no request to Google from visitors' browsers.
+const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500', '700'], variable: '--font-mono', display: 'swap' });
 
+const title = 'Gashahun Demise | AI Engineer & Computer Vision Researcher';
 const description =
-  'Machine learning engineer and computer vision researcher at the Ethiopian Artificial Intelligence Institute. Plant disease vision, RL environments and benchmarks for frontier AI models, and applied software.';
+  'AI engineer and computer vision researcher at the Ethiopian Artificial Intelligence Institute. Plant-disease vision, RL environments and benchmarks for frontier AI models, and the software that ships them.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: 'Gashahun Demise | Computer Vision & Machine Learning', template: '%s | Gashahun Demise' },
+  title: { default: title, template: '%s | Gashahun Demise' },
   description,
   authors: [{ name: 'Gashahun Demise' }],
   openGraph: {
     type: 'website',
     siteName: 'Gashahun Demise',
-    title: 'Gashahun Demise | Computer Vision & Machine Learning',
+    title,
     description,
     images: [{ url: '/opengraph-image', width: 1200, height: 630 }],
   },
@@ -28,11 +30,11 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { themeColor: '#ffffff', colorScheme: 'light' };
+export const viewport: Viewport = { themeColor: '#0d0f12', colorScheme: 'dark' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={mono.variable}>
+    <html lang="en" className={sans.variable + ' ' + mono.variable}>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <Header />

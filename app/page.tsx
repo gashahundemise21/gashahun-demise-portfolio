@@ -1,20 +1,16 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Briefcase, Mail, MapPin } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Mail } from 'lucide-react';
 import { Github, Linkedin } from '@/components/BrandIcons';
-import { about, certifications, education, enset, experience, languages, profile, projects, skills } from '@/lib/content';
+import { availability, capabilities, education, enset, experience, hero, process, profile, projects, signal, skills } from '@/lib/content';
 import { SoonButton } from '@/components/SoonButton';
-import { SystemDiagram } from '@/components/SystemDiagram';
 import { ResumeLink } from '@/components/ResumeLink';
 import { TrackedLink } from '@/components/TrackedLink';
+import { HeroMatrix } from '@/components/HeroMatrix';
+import { CardArt } from '@/components/CardArt';
+import { LocalTime } from '@/components/LocalTime';
 import { siteUrl } from '@/lib/site';
 
 export const metadata = { alternates: { canonical: '/' } };
-
-const highlights = [
-  ['Computer vision', 'Image classification and analysis for agriculture.'],
-  ['AI evaluation', 'RL environments, graders and benchmarks for frontier models.'],
-  ['Software engineering', 'Web applications built with React, Django and FastAPI.'],
-] as const;
 
 const personSchema = {
   '@context': 'https://schema.org',
@@ -29,19 +25,22 @@ const personSchema = {
   sameAs: [profile.github, profile.linkedin],
 };
 
-function SectionHead({ index, label, title, children }: { index: string; label: string; title: React.ReactNode; children?: React.ReactNode }) {
+function SectionHead({ id, index, label, title, accent, lede }: { id: string; index: string; label: string; title: string; accent?: string; lede?: string }) {
   return (
-    <div className="section-head">
-      <p className="eyebrow"><span className="idx">{index}</span>{'// ' + label}</p>
-      <h2>{title}</h2>
-      {children}
-    </div>
+    <header className="section-head">
+      <div>
+        <p className="label"><span className="idx">[{index}]</span> {label}</p>
+        <h2 id={id + '-title'}>{title}{accent && <> <em>{accent}</em></>}</h2>
+      </div>
+      {lede && <p className="lede">{lede}</p>}
+    </header>
   );
 }
 
+const pad = (n: number) => String(n).padStart(2, '0');
+
 export default function Home() {
   const featured = projects.filter(p => p.featured);
-  const more = projects.filter(p => !p.featured);
   return (
     <main id="main">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
@@ -49,169 +48,147 @@ export default function Home() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="wrap hero-inner">
           <div className="hero-copy">
-            <p className="eyebrow">{profile.headline}</p>
-            <h1 id="hero-title">{profile.name}</h1>
-            <p className="tagline">Building reliable computer vision and machine learning systems</p>
-            <p className="intro">
-              I am a computer vision researcher at the Ethiopian Artificial Intelligence Institute. I develop machine learning
-              models for real-world problems and the software that brings them to users. On contract, I build the RL environments
-              and benchmarks that frontier AI models are trained and tested on.
+            <p className="hero-meta">
+              <span className="meta-item"><span className="live" aria-hidden="true" />{hero.eyebrow}</span>
+              <span className="meta-item"><span className="sep" aria-hidden="true" />Addis Ababa <LocalTime /></span>
             </p>
-            <ul className="highlights" aria-label="Highlights">
-              {highlights.map(([title, text]) => (
-                <li key={title}><span className="hl-title">{title}</span><span>{text}</span></li>
-              ))}
-            </ul>
+            <h1 id="hero-title">{profile.name}</h1>
+            <p className="statement">{hero.statement[0]} <em>{hero.statement[1]}</em> {hero.statement[2]}</p>
+            <p className="hero-sub">{hero.sub}</p>
             <div className="actions">
-              <a className="button primary" href="#contact">Contact me</a>
-              <a className="button secondary" href="#work">View projects</a>
+              <TrackedLink event="email" className="button primary" href={'mailto:' + profile.email}>Email me <ArrowRight size={16} aria-hidden="true" /></TrackedLink>
+              <a className="button secondary" href="#work">See the work <ArrowRight size={16} aria-hidden="true" /></a>
             </div>
           </div>
-          <aside className="profile-card" aria-label="Profile details">
-            <dl>
-              <div><dt><MapPin size={13} aria-hidden="true" />Location</dt><dd>{profile.location}</dd></div>
-              <div><dt><Briefcase size={13} aria-hidden="true" />Currently</dt><dd>Computer Vision Researcher, <a className="inline-link" href="https://aii.et/Home" target="_blank" rel="noopener noreferrer">EAII</a><br />AI/ML Engineer (contract), Tensium</dd></div>
-              <div><dt><Mail size={13} aria-hidden="true" />Email</dt><dd><a href={'mailto:' + profile.email}>{profile.email}</a></dd></div>
-              <div><dt><Github size={13} aria-hidden="true" />GitHub</dt><dd><a href={profile.github} target="_blank" rel="noopener noreferrer">github.com/gashahundemise21</a></dd></div>
-              <div><dt><Linkedin size={13} aria-hidden="true" />LinkedIn</dt><dd><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">linkedin.com/in/gashahun-demise</a></dd></div>
-            </dl>
-          </aside>
+          <HeroMatrix />
         </div>
       </section>
 
-      <section id="about" className="section wrap about">
-        <SectionHead index="01" label="about" title="About" />
-        <div className="about-grid">
-          <div className="about-text">
-            <p className="lede">{about.lead}</p>
-            {about.paragraphs.map(p => <p key={p.slice(0, 24)}>{p}</p>)}
-          </div>
-          <ul className="focus">
-            {about.focus.map(([title, text]) => (
-              <li key={title}><h3>{title}</h3><p>{text}</p></li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section id="research" className="section wrap research">
-        <SectionHead index="02" label="research" title="Research">
-          <p className="section-sub">{enset.question}</p>
-        </SectionHead>
-        <article className="research-card">
-          <p className="status-chip">{enset.status}</p>
-          <h3>{enset.title}</h3>
-          <p>{enset.teaser}</p>
-          <SoonButton className="text-link strong">See the full study <ArrowRight size={16} aria-hidden="true" /></SoonButton>
-        </article>
-      </section>
-
-      <section id="work" className="section wrap work">
-        <SectionHead index="03" label="projects" title="Projects">
-          <p className="section-sub">Real users, real code.</p>
-        </SectionHead>
-        <div className="work-featured">
-          {featured.map((p, i) => (
-            <article className="work-item" key={p.slug}>
-              <div className="work-copy">
-                <p className="work-meta"><span className="idx">0{i + 1}</span>{p.kind}{p.period && <> · {p.period}</>}</p>
-                <h3><Link href={'/projects/' + p.slug}>{p.name}</Link></h3>
-                <p>{p.summary}</p>
-                <p className="work-role">{p.role}</p>
-                <ul className="tags">{p.stack.slice(0, 6).map(t => <li key={t}>{t}</li>)}</ul>
-                <Link className="text-link" href={'/projects/' + p.slug} aria-label={'Read the ' + p.name + ' case study'}>Case study <ArrowRight size={15} aria-hidden="true" /></Link>
-              </div>
-              <SystemDiagram project={p} />
-            </article>
+      <section id="signal" className="section wrap" aria-labelledby="signal-title">
+        <SectionHead id="signal" index="01" label="Signal" title="Track record" />
+        <ul className="stats">
+          {signal.map(s => (
+            <li key={s.label}>
+              <p className="stat-value">{s.prefix && <small>{s.prefix}</small>}{s.value}</p>
+              <p className="stat-label">{s.label}</p>
+              <p className="stat-source">{s.source}</p>
+            </li>
           ))}
-        </div>
-        <div className="work-more">
-          <h3 className="minor-title">More code</h3>
+        </ul>
+        <p className="footnote">Project figures are self-reported.</p>
+      </section>
+
+      <section id="skills" className="section wrap" aria-labelledby="skills-title">
+        <SectionHead id="skills" index="02" label="Capabilities" title="What I" accent="build" lede="Vision models, the tests that judge them, the data they learn from, and the apps that put them to work." />
+        <ol className="cards four">
+          {capabilities.map((c, i) => (
+            <li key={c.title} className="card capability" style={{ '--tone': `var(--tone-${i})` } as React.CSSProperties}>
+              <p className="card-idx">{pad(i + 1)}</p>
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
+              <ul className="tags">{c.tags.map(t => <li key={t}>{t}</li>)}</ul>
+            </li>
+          ))}
+        </ol>
+        <details className="toolkit">
+          <summary>Full toolkit <span>{skills.reduce((n, s) => n + s.items.length, 0)} tools</span></summary>
+          <dl>
+            {skills.map(s => (
+              <div key={s.group}><dt>{s.group}</dt><dd>{s.items.join(' · ')}</dd></div>
+            ))}
+          </dl>
+        </details>
+      </section>
+
+      <section id="experience" className="section wrap" aria-labelledby="experience-title">
+        <SectionHead id="experience" index="03" label="Experience" title="Research and" accent="evaluation" lede="In-house research at a national AI institute, plus remote contracts on frontier-model training and evaluation." />
+        <ol className="cards four">
+          {experience.map(job => (
+            <li key={job.org} className={job.current ? 'card job current' : 'card job'}>
+              <p className="job-mode">{job.mode}{job.current && <span className="now">Now</span>}</p>
+              <h3>{job.org}</h3>
+              <p className="job-role">{job.role}</p>
+              <p>{job.summary}</p>
+              <ul className="tags">{job.tools.map(t => <li key={t}>{t}</li>)}</ul>
+              <p className="chip">{job.period}</p>
+            </li>
+          ))}
+        </ol>
+        <div id="education" className="education">
+          <h3 className="minor">Education &amp; certifications</h3>
           <ul>
-            {more.map(p => (
-              <li key={p.slug}>
-                <Link href={'/projects/' + p.slug}>
-                  <span className="more-name">{p.name}</span>
-                  <span className="more-kind">{p.kind}</span>
-                  <span className="more-summary">{p.summary}</span>
-                  <ArrowUpRight size={18} aria-hidden="true" />
-                </Link>
+            {education.map(e => (
+              <li key={e.title}>
+                <span className="edu-title">{e.title}</span>
+                <span className="edu-org">{e.org}</span>
+                <span className="edu-note">{e.note}</span>
+                <span className="edu-period">{e.period}</span>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section id="experience" className="section wrap experience">
-        <SectionHead index="04" label="experience" title="Experience" />
-        <ol className="timeline">
-          {experience.map(job => (
-            <li key={job.role} className={job.current ? 'current' : undefined}>
-              <div className="tl-when">
-                <span>{job.period}</span>
-                {job.current && <span className="now">Current</span>}
+      <section id="work" className="section wrap" aria-labelledby="work-title">
+        <SectionHead id="work" index="04" label="Selected work" title="Shipped" accent="systems" lede="One study in preparation and five builds: client, university, tooling and open source." />
+        <ol className="cards three">
+          <li id="research" className="card work research">
+            <CardArt seed="enset" tone={0} />
+            <div className="work-body">
+              <p className="card-idx">01 <span>{enset.kind}</span></p>
+              <h3>{enset.short}</h3>
+              <p>{enset.question} {enset.teaser}</p>
+              <p className="work-foot"><span className="chip">{enset.period}</span>
+                <SoonButton className="text-link">See the full study <ArrowRight size={15} aria-hidden="true" /></SoonButton>
+              </p>
+            </div>
+          </li>
+          {featured.map((p, i) => (
+            <li key={p.slug} className="card work">
+              <CardArt seed={p.slug} tone={i + 1} />
+              <div className="work-body">
+                <p className="card-idx">{pad(i + 2)} <span>{p.kind}</span></p>
+                <h3><Link className="stretch" href={'/projects/' + p.slug}>{p.name}</Link></h3>
+                <p>{p.summary}</p>
+                <p className="work-foot"><span className="chip">{p.period ?? p.credit}</span><ArrowUpRight size={18} aria-hidden="true" /></p>
               </div>
-              <div className="tl-body">
-                <h3>{job.role}</h3>
-                <p className="tl-org">{job.org} · {job.place}</p>
-                <ul className="tl-points">{job.points.map(pt => <li key={pt}>{pt}</li>)}</ul>
-                <ul className="tags small">{job.tools.map(t => <li key={t}>{t}</li>)}</ul>
-              </div>
+            </li>
+          ))}
+        </ol>
+        <Link className="text-link more" href="/projects">All projects and case studies <ArrowRight size={15} aria-hidden="true" /></Link>
+      </section>
+
+      <section id="process" className="section wrap" aria-labelledby="process-title">
+        <SectionHead id="process" index="05" label="Process" title="Measure first," accent="then build" />
+        <ol className="steps">
+          {process.map((s, i) => (
+            <li key={s.step}>
+              <span className="step-dot">{pad(i + 1)}</span>
+              <h3>{s.step}</h3>
+              <p>{s.text}</p>
             </li>
           ))}
         </ol>
       </section>
 
-      <section id="skills" className="section wrap skills">
-        <SectionHead index="05" label="skills" title="Technical skills">
-          <p className="section-sub">Only what I have actually used.</p>
-        </SectionHead>
-        <div className="skill-grid">
-          {skills.map(s => (
-            <div className="skill-group" key={s.group}>
-              <h3>{s.group}</h3>
-              <ul>{s.items.map(i => <li key={i}>{i}</li>)}</ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="education" className="section wrap education">
-        <SectionHead index="06" label="education" title="Education" />
-        <div className="edu-grid">
-          {education.map(e => (
-            <article key={e.degree} className={'edu ' + e.status}>
-              <p className="edu-period">{e.period}<span className="edu-status">Completed</span></p>
-              <h3>{e.degree}</h3>
-              <p className="edu-school">{e.school}</p>
-              <p>{e.note}</p>
-            </article>
-          ))}
-          <article className="edu extra">
-            <p className="edu-period">Certifications</p>
-            {certifications.map(c => <h3 key={c.name}>{c.name}<span className="edu-school block">{c.issuer} · {c.date}</span></h3>)}
-            <p className="edu-period lang">Languages</p>
-            <p>{languages.join(' · ')}</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="contact" className="section wrap contact">
-        <SectionHead index="07" label="contact" title="Get in touch">
-          <p className="section-sub">Open to ML, computer vision, AI evaluation and research roles.</p>
-        </SectionHead>
-        <div className="contact-grid">
-          <TrackedLink event="email" className="contact-email" href={'mailto:' + profile.email}>
-            <Mail size={22} aria-hidden="true" />{profile.email}
-          </TrackedLink>
-          <div className="contact-side">
-            <p>Have a problem worth solving? Email me.</p>
+      <section id="contact" className="contact" aria-labelledby="contact-title">
+        <div className="wrap contact-inner">
+          <div>
+            <p className="label"><span className="idx">[06]</span> Next step</p>
+            <h2 id="contact-title">Have a model to test, or a vision problem to <em>solve</em>?</h2>
+            <p className="lede">Send me the problem and what success looks like.</p>
             <div className="actions">
-              <ResumeLink className="button primary" />
-              <TrackedLink event="github" className="button secondary" href={profile.github} target="_blank" rel="noopener noreferrer"><Github size={15} aria-hidden="true" />GitHub</TrackedLink>
-              <TrackedLink event="linkedin" className="button secondary" href={profile.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={15} aria-hidden="true" />LinkedIn</TrackedLink>
+              <TrackedLink event="email" className="button primary" href={'mailto:' + profile.email}><Mail size={16} aria-hidden="true" />{profile.email}</TrackedLink>
+              <ResumeLink className="button secondary" />
+            </div>
+            <div className="actions social">
+              <TrackedLink event="github" className="text-link" href={profile.github} target="_blank" rel="noopener noreferrer"><Github size={15} aria-hidden="true" />GitHub</TrackedLink>
+              <TrackedLink event="linkedin" className="text-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={15} aria-hidden="true" />LinkedIn</TrackedLink>
             </div>
           </div>
+          <dl className="facts">
+            {availability.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
         </div>
       </section>
     </main>

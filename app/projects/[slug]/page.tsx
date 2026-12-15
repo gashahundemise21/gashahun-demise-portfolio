@@ -34,7 +34,7 @@ export default async function ProjectPage({ params }: Params) {
     <main id="main" className="case wrap">
       <Link className="text-link back" href="/#work"><ArrowLeft size={16} aria-hidden="true" /> Selected work</Link>
       <header className="case-head">
-        <p className="eyebrow">{p.kind}{p.period && <> · {p.period}</>}</p>
+        <p className="label">{p.kind}{p.period && <> · {p.period}</>}</p>
         <h1>{p.name}</h1>
         <p className="paper-dek">{p.summary}</p>
       </header>
@@ -44,7 +44,7 @@ export default async function ProjectPage({ params }: Params) {
           <SystemDiagram project={p} />
           {p.sections.map((s, i) => (
             <section key={s.heading}>
-              <h2><span className="idx">{i + 1}</span>{s.heading}</h2>
+              <h2><span className="idx">{String(i + 1).padStart(2, '0')}</span>{s.heading}</h2>
               {s.body.map(b => <p key={b.slice(0, 24)}>{b}</p>)}
             </section>
           ))}
@@ -71,7 +71,7 @@ export default async function ProjectPage({ params }: Params) {
       </div>
 
       <nav className="case-next" aria-label="Other projects">
-        <p className="eyebrow">More work</p>
+        <p className="label">More work</p>
         <ul>
           <li><SoonButton className="next-row">Senescence-aware enset classification <span>Research · coming soon</span></SoonButton></li>
           {others.map(o => <li key={o.slug}><Link href={'/projects/' + o.slug}>{o.name} <span>{o.kind}</span></Link></li>)}

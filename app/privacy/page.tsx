@@ -3,7 +3,7 @@ export const metadata = { title: 'Privacy', alternates: { canonical: '/privacy' 
 export default function Privacy() {
   return (
     <main id="main" className="case wrap narrow prose">
-      <p className="eyebrow">Privacy</p>
+      <p className="label">Privacy</p>
       <h1>What this site measures</h1>
       <p>Vercel Web Analytics counts visits, pages and referrers. No cookies. No names.</p>
       <p>URL query strings are stripped before anything is sent.</p>

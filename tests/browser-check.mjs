@@ -98,7 +98,7 @@ try {
   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto');
   const missing = await page.goto(base + '/missing-page');
   assert.equal(missing.status(), 404);
-  await page.getByRole('link', { name: 'Return home' }).click();
+  await Promise.all([page.waitForURL(base + '/'), page.getByRole('link', { name: 'Return home' }).click()]);
   await page.goto(base);
   await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Skip to content');

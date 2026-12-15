@@ -2,14 +2,14 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { profile } from '@/lib/content';
+import { ScrollProgress } from '@/components/ScrollProgress';
 
 const links = [
-  ['Overview', '/#about'],
-  ['Research', '/#research'],
-  ['Projects', '/#work'],
+  ['Capabilities', '/#skills'],
   ['Experience', '/#experience'],
-  ['Skills', '/#skills'],
-  ['Education', '/#education'],
+  ['Work', '/#work'],
+  ['Research', '/#research'],
   ['Contact', '/#contact'],
 ] as const;
 
@@ -31,8 +31,9 @@ export function Header() {
 
   return (
     <header className="header">
+      <ScrollProgress />
       <div className="header-inner wrap">
-        <Link className="wordmark" href="/" aria-label="Gashahun Demise, home">gdemise</Link>
+        <Link className="wordmark" href="/" aria-label="Gashahun Demise, home"><span aria-hidden="true" className="mark" />Gashahun Demise</Link>
         <button
           ref={menuRef}
           className="menu-toggle"
@@ -48,6 +49,7 @@ export function Header() {
             <Link key={href} href={href} onClick={() => setOpen(false)}>{name}</Link>
           ))}
         </nav>
+        <a className="button ghost header-cta" href={'mailto:' + profile.email}>Email me</a>
       </div>
     </header>
   );

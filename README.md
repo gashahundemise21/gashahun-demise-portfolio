@@ -29,11 +29,13 @@ Official guide: https://vercel.com/docs/analytics/quickstart
 
 ## Files
 
-- `app/page.tsx`: single-page overview (hero, about, research, work, experience, skills, education, contact).
+- `app/page.tsx`: single-page overview (hero, track record, capabilities, experience and education, selected work with the research teaser, process, contact).
 - `app/research/page.tsx`: a no-index "coming soon" placeholder for the unpublished study.
 - `app/projects/[slug]/page.tsx`: case studies (problem → approach → architecture → implementation → challenges → results → lessons).
 - `components/SystemDiagram.tsx`: architecture lanes drawn from each project's documentation.
-- `app/globals.css`: light design tokens on a white canvas (teal and amber accents), responsive and reduced-motion styles. JetBrains Mono (OFL) is self-hosted through `next/font`.
+- `app/globals.css`: dark design tokens (teal and coral accents, shared with the GitHub profile artwork), responsive and reduced-motion styles. Inter and JetBrains Mono (both OFL) are self-hosted through `next/font`.
+- `components/HeroMatrix.tsx`, `components/CardArt.tsx`: decorative illustrations (a confusion-matrix motif and seeded dot patterns), not data.
+- `components/LocalTime.tsx`, `components/ScrollProgress.tsx`: Addis Ababa clock and the reading-progress bar.
 - `next.config.ts`: security headers and redirects from the old `/skills`, `/experience`, `/education` and `/projects/enset` URLs.
 - `tests/content.test.mjs`: checks that no unpublished study figures, private links or credentials appear in the source.
 - `tests/browser-check.mjs`: axe WCAG A/AA in light and dark, links, anchors, redirects, widths 360–1024, mobile menu, 404, OG image.

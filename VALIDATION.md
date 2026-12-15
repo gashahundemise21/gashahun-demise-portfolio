@@ -54,3 +54,13 @@ Vercel analytics is active. The real dashboard was observed with 1 visitor and 2
 - All public routes, the OG image and the sitemap returned 200 from the local production server.
 - `npm run test:metadata` and `npm run test:browser`: pass (8 routes in light and dark with zero axe WCAG A/AA violations, links and anchors, redirects, no overflow at 360–1024 px, mobile menu, 404, OG image, sitemap, robots, no page errors).
 - Desktop screenshots of the hero, about, experience, skills, education and a new case study were reviewed.
+
+## Redesign — 15 December 2026 (local only; not deployed)
+
+- Dark theme (Inter + JetBrains Mono, teal/coral palette shared with the GitHub profile artwork). New home structure: hero → track record → capabilities → experience and education → selected work (research first) → process → contact. Live Addis Ababa clock, scroll progress bar, new social card.
+- `npm run lint`, `npm run typecheck`: pass. `npm test`: 3 content checks pass.
+- `npm run build`: pass, 16 static routes.
+- `npm run test:browser`: pass (8 routes in light and dark color-scheme with zero axe WCAG A/AA violations, links and anchors, legacy redirects, no overflow at 360–1024 px, mobile menu, 404, skip link, OG image, sitemap, robots, no page errors). The "Return home" step now waits for its navigation before moving on; it raced once.
+- `npm run test:metadata`: pass with the new title "Gashahun Demise | AI Engineer & Computer Vision Researcher". Local desktop observation: CLS 0, LCP 72 ms.
+- Home page `<main>` text: 1,013 words live → 726 visible (855 with the collapsed toolkit open).
+- Screenshots reviewed at 1440 px and 390 px; case study and project index pages checked at 1440 px.
