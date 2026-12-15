@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { profile } from '@/lib/content';
 import { ScrollProgress } from '@/components/ScrollProgress';
+import { ThemeToggle } from '@/components/ThemeToggle';
 
 const links = [
   ['Capabilities', '/#skills'],
@@ -49,6 +50,7 @@ export function Header() {
             <Link key={href} href={href} onClick={() => setOpen(false)}>{name}</Link>
           ))}
         </nav>
+        <ThemeToggle />
         <a className="button ghost header-cta" href={'mailto:' + profile.email}>Email me</a>
       </div>
     </header>

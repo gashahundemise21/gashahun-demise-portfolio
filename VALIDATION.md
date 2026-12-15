@@ -64,3 +64,12 @@ Vercel analytics is active. The real dashboard was observed with 1 visitor and 2
 - `npm run test:metadata`: pass with the new title "Gashahun Demise | AI Engineer & Computer Vision Researcher". Local desktop observation: CLS 0, LCP 72 ms.
 - Home page `<main>` text: 1,013 words live → 726 visible (855 with the collapsed toolkit open).
 - Screenshots reviewed at 1440 px and 390 px; case study and project index pages checked at 1440 px.
+
+## Day / Night theme — 15 December 2026
+
+- Added a Day / Night switch in the header. With no stored choice the site follows the system theme; the choice is saved in `localStorage` and applied by a `<head>` script before first paint.
+- Day palette keeps AA contrast: accent #0b7a61, coral #b3391f, muted #5b6772 on #f9fafb–#eef2f3 surfaces.
+- `npm run lint`, `npm run typecheck`, `npm test` (3), `npm run build` (16 routes): pass.
+- `npm run test:browser`: pass. All 8 routes are checked by axe in both themes (each context now asserts `data-theme` matches the system scheme), plus switching Day → Night → Day, the pressed state, and persistence across a reload.
+- `npm run test:metadata`: pass. Local desktop observation: CLS 0, LCP 88 ms.
+- Screenshots reviewed in both themes at 1440 px and in Day at 390 px.
