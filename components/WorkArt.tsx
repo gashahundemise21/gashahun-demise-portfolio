@@ -15,10 +15,13 @@ function seeded(seed: string) {
 }
 
 const faint = 'rgb(var(--accent-rgb) / 0.08)';
+// Round computed coordinates to one decimal so the markup stays short and carries no long
+// float strings that could be mistaken for figures.
+const r1 = (v: number) => Math.round(v * 10) / 10;
 
 function Leaf() {
   const p0 = [44, 98], c = [184, 64], p2 = [320, 30];
-  const at = (t: number) => [0, 1].map(i => (1 - t) ** 2 * p0[i] + 2 * (1 - t) * t * c[i] + t * t * p2[i]);
+  const at = (t: number) => [0, 1].map(i => r1((1 - t) ** 2 * p0[i] + 2 * (1 - t) * t * c[i] + t * t * p2[i]));
   const veins = [0.16, 0.3, 0.44, 0.58, 0.72, 0.86].map(t => at(t));
   return (
     <>
@@ -69,8 +72,8 @@ function Qr({ seed }: { seed: string }) {
 
 function Dashboard({ seed }: { seed: string }) {
   const rand = seeded(seed);
-  const bars = Array.from({ length: 12 }, (_, i) => 22 + rand() * 50 + i * 1.6);
-  const pts = bars.map((b, i) => `${58 + i * 24 + 6} ${100 - b}`).join(' ');
+  const bars = Array.from({ length: 12 }, (_, i) => r1(22 + rand() * 50 + i * 1.6));
+  const pts = bars.map((b, i) => `${58 + i * 24 + 6} ${r1(100 - b)}`).join(' ');
   return (
     <>
       <rect x="28" y="14" width="70" height="5" rx="2.5" fill="var(--ink-2)" fillOpacity="0.6" />
@@ -80,8 +83,8 @@ function Dashboard({ seed }: { seed: string }) {
       <g className="art-bars">
         {bars.map((b, i) => (
           <g key={i}>
-            <rect x={58 + i * 24} y={100 - b} width="12" height={b} fill="var(--tone)" fillOpacity="0.22" />
-            <rect x={58 + i * 24} y={100 - b} width="12" height="2" fill="var(--tone)" />
+            <rect x={58 + i * 24} y={r1(100 - b)} width="12" height={b} fill="var(--tone)" fillOpacity="0.22" />
+            <rect x={58 + i * 24} y={r1(100 - b)} width="12" height="2" fill="var(--tone)" />
           </g>
         ))}
       </g>
@@ -94,7 +97,7 @@ function Hub() {
   const cx = 180, cy = 62, r = 44;
   const nodes = Array.from({ length: 5 }, (_, i) => {
     const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
-    return [cx + Math.cos(a) * r * 1.6, cy + Math.sin(a) * r];
+    return [r1(cx + Math.cos(a) * r * 1.6), r1(cy + Math.sin(a) * r)];
   });
   return (
     <>
