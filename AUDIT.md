@@ -69,3 +69,15 @@ The owner found the redesign plain. This pass changes presentation only; no fact
 - **Motion.** A scrolling strip of tools from the existing skills list, count-up stat values, tick meters that show the same self-reported percentages (the contract count shows two ticks), icons on the capability cards, and fade-up reveals as sections scroll in.
 - **Experience.** A dated timeline replaces the four cards. Wording is unchanged.
 - **Work cards.** Each card has a small illustration of what the project is (leaf scan, QR order flow, chart, role hub, tenants, Kanban). These are drawings, not screenshots or data.
+
+## Repository update — 27 December 2026
+
+Requested by the owner: remove the GPA, update the projects from the current GitHub repositories, and make the footer name a little smaller. Only public repositories are used; private ones are neither linked nor described.
+
+- **GPA.** Removed at the owner's request. Do not add it back from the resume.
+- **Real-Time Multi-Object Tracker** (`RealTime-MultiObject-Tracker-YOLOv11`) and **Edge Anomaly Vision Inspector** (`Edge-Anomaly-Vision-Inspector`). New case studies. Both repositories were title-only on 9 October and now hold code, tests and raw results. Figures come from their READMEs and were checked against the JSON files in `results/`. The inspector README says its INT8 files are 6–8 MB; `int8_accuracy.json` lists 3.7–8.2 MB, so the site says "under 9 MB".
+- **Hope Lounge.** The code is now public (`hope-lounge`, 20 December) with a guest demo at hope-lounge.vercel.app, so both are linked. The demo was opened on 27 December: the menu loaded after 51 seconds, because its free server sleeps. The case study now describes the public code: the audit log and inventory are gone from the text because that code does not have them, and Chapa, Cloudinary, Kafka and Keycloak are described as optional. The self-reported results are unchanged.
+- **Secure Password Generator** (`secure-password-generator-app`). Added to the projects page only.
+- **Skills.** PyTorch, ONNX Runtime, object tracking, anomaly detection and Vitest added, each used in a repository above or in TaskFlow.
+- **Not added.** `javascript-amazon-project` (its first commit is "Add the starting files", so it appears to build on starter code) and `amb_cafe_project` (no description).
+- **Unchanged rules.** The enset study still shows only its title, question and teaser, and the resume stays on request.

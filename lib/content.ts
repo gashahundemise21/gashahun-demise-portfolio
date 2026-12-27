@@ -43,7 +43,7 @@ export const capabilities = [
   {
     title: 'Computer vision',
     text: 'Classification, detection and segmentation models, tuned and quantized to run on a phone.',
-    tags: ['TensorFlow', 'Keras', 'OpenCV', 'TF Lite', 'Grad-CAM'],
+    tags: ['TensorFlow', 'Keras', 'PyTorch', 'OpenCV', 'TF Lite', 'ONNX', 'Grad-CAM'],
   },
   {
     title: 'AI evaluation',
@@ -63,7 +63,7 @@ export const capabilities = [
 ];
 
 // The scrolling tool strip under the hero: a short pick from `skills`.
-export const toolStrip = ['Python', 'TensorFlow', 'Keras', 'OpenCV', 'TensorFlow Lite', 'scikit-learn', 'Grad-CAM', 'RL environments', 'Deterministic graders', 'Docker', 'FastAPI', 'Django REST', 'React', 'Next.js', 'TypeScript', 'PostgreSQL', 'PyTest', 'CI/CD'];
+export const toolStrip = ['Python', 'TensorFlow', 'Keras', 'PyTorch', 'OpenCV', 'TensorFlow Lite', 'ONNX Runtime', 'scikit-learn', 'Grad-CAM', 'RL environments', 'Deterministic graders', 'Docker', 'FastAPI', 'Django REST', 'React', 'Next.js', 'TypeScript', 'PostgreSQL', 'PyTest', 'CI/CD'];
 
 export const process = [
   { step: 'Define', text: 'Agree what “working” means: the metric, the failure cases, the data it has to handle.' },
@@ -107,9 +107,82 @@ export type Project = {
   links: Link[];
   evidence: string;
   featured: boolean; // shown in the home page grid
+  wide?: boolean; // spans two columns on desktop, so the home page grid has no gap
 };
 
 export const projects: Project[] = [
+  {
+    slug: 'mot-tracker',
+    name: 'Real-Time Multi-Object Tracker',
+    kind: 'Computer vision · tracking',
+    period: 'Dec 2026',
+    role: 'Developer',
+    credit: 'Open source',
+    summary: 'Follows people and vehicles through video at 53 FPS on a laptop, level with BoT-SORT on MOT17.',
+    stack: ['Python', 'YOLO11', 'NumPy', 'SciPy', 'OpenCV', 'TrackEval', 'PyTest', 'GitHub Actions'],
+    diagram: {
+      lanes: ['Detect', 'Track', 'Analyse'],
+      nodes: [
+        ['Video or webcam', 'YOLO11 boxes'],
+        ['Kalman filter', 'Camera-motion compensation', 'Hungarian matching', 'Second match for weak boxes'],
+        ['Line counts', 'Zone occupancy', 'Ground speed'],
+      ],
+    },
+    sections: [
+      { heading: 'Problem', body: ['A detector treats every frame as new. People swap identities when they cross or hide behind each other, and the counts go wrong.'] },
+      { heading: 'Approach', body: ['Write the tracker from scratch, then score it with the official MOTChallenge code against BoT-SORT and ByteTrack on the same detections.'] },
+      { heading: 'Build', body: ['YOLO11 finds the boxes. A Kalman filter, Hungarian matching, a second pass for weak detections and camera-motion compensation keep the identities, in NumPy, SciPy and OpenCV. Line counts, zone occupancy and ground speed sit on top.'] },
+      { heading: 'Results', body: [
+        'HOTA of 50.1 on MOT17, against 50.3 for BoT-SORT and 49.1 for ByteTrack. Tracking takes 5.1 ms per frame, against 8.9 ms for BoT-SORT.',
+        'With the smallest detector it runs at 53 FPS on an Apple M1 laptop with 1080p video, excluding decoding and drawing.',
+        'Scored on the second half of the MOT17 training videos, so not comparable with the public leaderboard. Accuracy is measured for pedestrians only.',
+      ] },
+      { heading: 'Lesson', body: ['Detection is the bottleneck. Changing the detector moved HOTA by 9 points; changing the tracker moved it by 1.'] },
+    ],
+    outcome: 'Public code, with raw results and a demo clip.',
+    links: [
+      { label: 'Repository', href: 'https://github.com/gashahundemise21/RealTime-MultiObject-Tracker-YOLOv11' },
+      { label: 'Design notes', href: 'https://github.com/gashahundemise21/RealTime-MultiObject-Tracker-YOLOv11/blob/HEAD/docs/DESIGN.md' },
+    ],
+    evidence: 'Public repository and its results files.',
+    featured: true,
+  },
+  {
+    slug: 'edge-anomaly-inspector',
+    name: 'Edge Anomaly Vision Inspector',
+    kind: 'Computer vision · defect detection',
+    period: 'Dec 2026',
+    role: 'Developer',
+    credit: 'Open source',
+    summary: 'Finds manufacturing defects after seeing only good parts. 0.977 image AUROC on MVTec AD, from a file under 9 MB.',
+    stack: ['Python', 'PyTorch', 'ONNX Runtime', 'OpenCV', 'NumPy', 'Gradio', 'PyTest', 'GitHub Actions'],
+    diagram: {
+      lanes: ['Learn', 'Compress', 'Inspect'],
+      nodes: [
+        ['Good parts only', 'Frozen ResNet features', 'Memory bank (1% coreset)'],
+        ['Single ONNX graph', 'INT8 convolutions'],
+        ['Defect score', 'Heatmap', 'Automatic threshold'],
+      ],
+    },
+    sections: [
+      { heading: 'Problem', body: ['Factories have thousands of photos of good parts and very few of defects, and the next defect may look like nothing seen before.'] },
+      { heading: 'Approach', body: ['Learn what normal looks like, then flag anything far from it. Training needs no defect images.'] },
+      { heading: 'Build', body: ['PatchCore, written from scratch in PyTorch and simplified so the whole model, nearest-neighbour search included, exports as one ONNX file. A device needs only NumPy, OpenCV and ONNX Runtime.'] },
+      { heading: 'Results', body: [
+        'Mean image AUROC of 0.977 over the 15 MVTec AD categories, unchanged after INT8 quantization.',
+        'Every INT8 model is under 9 MB. On an Apple M1 CPU with 4 threads it takes 10–14 ms per image, timed on two products.',
+        'The automatic threshold catches about 86% of defects with about 6% false alarms on average, but misses about 40% of defective pills and screws. It has not been timed on a Raspberry Pi or Jetson.',
+      ] },
+      { heading: 'Lesson', body: ['AUROC ignores the threshold. Report recall and false alarms next to it.'] },
+    ],
+    outcome: 'Public code, with raw results and a local web demo.',
+    links: [
+      { label: 'Repository', href: 'https://github.com/gashahundemise21/Edge-Anomaly-Vision-Inspector' },
+      { label: 'Design notes', href: 'https://github.com/gashahundemise21/Edge-Anomaly-Vision-Inspector/blob/HEAD/docs/DESIGN.md' },
+    ],
+    evidence: 'Public repository and its results files.',
+    featured: true,
+  },
   {
     slug: 'hope-lounge',
     name: 'Hope Lounge',
@@ -117,28 +190,32 @@ export const projects: Project[] = [
     period: 'Dec 2025 – Apr 2026',
     role: 'Team lead and frontend developer, with one collaborator',
     credit: 'Team lead · frontend',
-    summary: 'Scan, order, pay. A three-language QR menu and café dashboard.',
-    stack: ['React', 'Vite', 'Django REST Framework', 'PostgreSQL', 'Keycloak (OIDC)', 'Chapa payments', 'Cloudinary', 'i18next', 'Docker'],
+    summary: 'Scan, order, pay. A three-language QR menu and café dashboard, with public code and a live guest demo.',
+    stack: ['React', 'Vite', 'Tailwind CSS', 'Django REST Framework', 'PostgreSQL', 'Chapa payments', 'Cloudinary', 'Kafka', 'Keycloak (OIDC)', 'i18next', 'Docker'],
     diagram: {
       lanes: ['Guests & staff', 'React SPA', 'Django REST API', 'Services'],
       nodes: [
         ['QR at table', 'Admin dashboard'],
         ['Menu & cart', 'i18n · EN / AM / OM', 'Order status'],
-        ['Menu', 'Orders + audit log', 'Carambole queue', 'Inventory'],
-        ['PostgreSQL', 'Keycloak', 'Chapa', 'Cloudinary'],
+        ['Menu', 'Orders', 'Carambole queue', 'Staff roles'],
+        ['PostgreSQL', 'Chapa', 'Cloudinary', 'Kafka', 'Keycloak'],
       ],
     },
     sections: [
       { heading: 'Problem', body: ['Orders were taken by hand, and nobody shared one view of the order, the kitchen and the bill.'] },
       { heading: 'Approach', body: ['A QR code on every table and one API, so kitchen, floor and admin all see the same order.'] },
-      { heading: 'Build', body: ['React and Vite on a Django REST back end with PostgreSQL. Keycloak for staff logins, Chapa for payments, Cloudinary for images, Docker to ship. Menus in English, Amharic and Afaan Oromoo; every order change is logged.'] },
+      { heading: 'Build', body: ['React and Vite on a Django REST back end with PostgreSQL. Menus in English, Amharic and Afaan Oromoo, a live order board for staff, and a booking queue for the carambole tables. Prices are computed on the server and payments are checked with Chapa. Chapa, Cloudinary, Kafka and Keycloak switch on only when configured.'] },
       { heading: 'Results', body: ['Delivered to the client: about 50% less manual order-taking and over 85% more efficient monitoring and reporting (self-reported figures).'] },
       { heading: 'Lesson', body: ['Restaurant software is about state. Get the order lifecycle right first.'] },
     ],
-    outcome: 'Delivered. The code is private and the hosted site is offline.',
-    links: [],
-    evidence: 'Resume and project documentation.',
+    outcome: 'Delivered. The code is public and a guest demo is live; the staff dashboard needs a login. The first visit can take up to a minute while the server wakes.',
+    links: [
+      { label: 'Live demo', href: 'https://hope-lounge.vercel.app' },
+      { label: 'Repository', href: 'https://github.com/gashahundemise21/hope-lounge' },
+    ],
+    evidence: 'Resume, project documentation and the public repository.',
     featured: true,
+    wide: true,
   },
   {
     slug: 'evaluation-dashboard',
@@ -261,6 +338,28 @@ export const projects: Project[] = [
     evidence: 'Resume.',
     featured: false,
   },
+  {
+    slug: 'password-generator',
+    name: 'Secure Password Generator',
+    kind: 'Frontend · browser security',
+    role: 'Developer',
+    credit: 'Open source',
+    summary: 'Strong passwords made in the browser and never sent anywhere.',
+    stack: ['React', 'Vite', 'Web Crypto API', 'Vitest'],
+    diagram: {
+      lanes: ['Options', 'Generator', 'Interface'],
+      nodes: [['Length', 'Character types', 'Skip look-alikes'], ['Web Crypto API', 'Unbiased sampling', 'Fisher–Yates shuffle'], ['Strength meter', 'One-click copy', 'Session history']],
+    },
+    sections: [
+      { heading: 'Problem', body: ['A password generator is only useful if its randomness is sound and nothing leaves the page.'] },
+      { heading: 'Build', body: ['Random numbers come from the Web Crypto API. Values that would cause modulo bias are drawn again, and the result is shuffled with the same source. History lives in memory and disappears with the tab.'] },
+      { heading: 'Results', body: ['Vitest tests cover the generator, the strength meter and the interface. The meter looks only at length and character types, so it is a guide.'] },
+    ],
+    outcome: 'Public code. No hosted demo.',
+    links: [{ label: 'Repository', href: 'https://github.com/gashahundemise21/secure-password-generator-app' }],
+    evidence: 'Public repository.',
+    featured: false,
+  },
 ];
 
 // ---------------------------------------------------------------------------------------------
@@ -306,7 +405,7 @@ export const experience = [
 ];
 
 export const education = [
-  { title: 'B.Sc., Electrical and Computer Engineering', org: 'Addis Ababa Science and Technology University', period: '2021 – 2025', note: 'GPA 3.45 / 4.00' },
+  { title: 'B.Sc., Electrical and Computer Engineering', org: 'Addis Ababa Science and Technology University', period: '2021 – 2025', note: 'Degree' },
   { title: 'Deep Learning for Computer Vision', org: 'WorldQuant University', period: 'Feb 2025', note: 'Certificate' },
   { title: 'Full-Stack Development', org: 'WabiSkills (Yomtech Global)', period: 'Sep 2026', note: 'Certificate' },
 ];
@@ -321,9 +420,9 @@ export const availability = [
 
 export const skills: { group: string; items: string[] }[] = [
   { group: 'Languages', items: ['Python', 'C / C++', 'SQL', 'JavaScript', 'TypeScript'] },
-  { group: 'Machine learning', items: ['TensorFlow', 'Keras', 'scikit-learn', 'Transfer learning', 'Fine-tuning', 'Bayesian tuning', 'Regularisation'] },
-  { group: 'Computer vision', items: ['OpenCV', 'Classification', 'Detection', 'Segmentation', 'Grad-CAM', 'TensorFlow Lite', 'Quantization'] },
+  { group: 'Machine learning', items: ['TensorFlow', 'Keras', 'PyTorch', 'scikit-learn', 'Transfer learning', 'Fine-tuning', 'Bayesian tuning', 'Regularisation'] },
+  { group: 'Computer vision', items: ['OpenCV', 'Classification', 'Detection', 'Segmentation', 'Object tracking', 'Anomaly detection', 'Grad-CAM', 'TensorFlow Lite', 'ONNX Runtime', 'Quantization'] },
   { group: 'AI evaluation & data', items: ['RL environments', 'Deterministic graders', 'Benchmarks & rubrics', 'Adversarial evaluation', 'Leakage audits', 'Stratified k-fold', 'Perceptual hashing', 'Annotation QA', 'NumPy · Pandas'] },
   { group: 'Apps & APIs', items: ['React', 'Next.js', 'Vite', 'Tailwind CSS', 'Django', 'Django REST Framework', 'FastAPI', 'Node.js · Express', 'REST APIs'] },
-  { group: 'Infrastructure & testing', items: ['PostgreSQL', 'MySQL', 'Docker', 'Linux', 'Git / GitHub', 'CI/CD', 'PyTest', 'Jest', 'Postman'] },
+  { group: 'Infrastructure & testing', items: ['PostgreSQL', 'MySQL', 'Docker', 'Linux', 'Git / GitHub', 'CI/CD', 'PyTest', 'Jest', 'Vitest', 'Postman'] },
 ];

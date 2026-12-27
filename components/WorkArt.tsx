@@ -1,5 +1,5 @@
 // Small illustration at the top of each work card, drawn for what the project is: a leaf under a
-// detector, a QR menu feeding orders, an evaluation dashboard, a hub of roles, isolated tenants,
+// detector, tracked boxes crossing a counting line, parts with one defect, a QR menu feeding orders, an evaluation dashboard, a hub of roles, isolated tenants,
 // a kanban board. Decorative only (no data); colours come from the theme and the card's --tone.
 const W = 360;
 const H = 120;
@@ -34,6 +34,60 @@ function Leaf() {
       <circle cx="230" cy="63" r="3.5" fill="var(--coral)" fillOpacity="0.7" />
       <circle cx="201" cy="66" r="3" fill="var(--coral)" fillOpacity="0.6" />
       <path d="M186 40v-8h10M236 32h10v8M246 74v8h-10M196 82h-10v-8" fill="none" stroke="var(--ink)" strokeWidth="1.5" />
+      <rect className="art-scan" x="30" y="10" width="300" height="1.5" fill="var(--tone)" />
+    </>
+  );
+}
+
+// People and a car with their trails, crossing a counting line.
+function Tracker() {
+  const people: [number, number, number, string][] = [
+    [96, 30, 1, 'M42 92 C 58 90, 82 88, 107 82'],
+    [272, 44, 0.8, 'M340 80 C 328 83, 306 85, 292 86'],
+  ];
+  return (
+    <>
+      <path d="M20 104H340" stroke="var(--line-strong)" />
+      <path d="M176 10V112" stroke="var(--ink-2)" strokeWidth="1.5" strokeDasharray="5 4" />
+      <path d="M171 14l5 -6 5 6" fill="none" stroke="var(--ink-2)" />
+      {people.map(([x, y, k, trail]) => (
+        <g key={x}>
+          <path d={trail} fill="none" stroke="var(--tone)" strokeWidth="2" strokeDasharray="1 5" strokeLinecap="round" />
+          <circle cx={x + 11 * k} cy={y + 10 * k} r={5 * k} fill="var(--ink-2)" fillOpacity="0.55" />
+          <rect x={x + 4 * k} y={y + 17 * k} width={14 * k} height={33 * k} rx={6 * k} fill="var(--ink-2)" fillOpacity="0.4" />
+          <rect x={x - 4} y={y} width={22 * k + 8} height={52 * k} rx="2" fill={faint} stroke="var(--tone)" strokeWidth="1.5" />
+          <rect x={x - 4} y={y - 9} width="20" height="7" rx="1.5" fill="var(--tone)" />
+        </g>
+      ))}
+      <g className="art-lift">
+        <path d="M150 98H188" stroke="var(--coral)" strokeWidth="2" strokeDasharray="1 5" strokeLinecap="round" />
+        <path d="M194 92v-8q0 -3 3 -3h5l6 -9h16l7 9h3q3 0 3 3v8z" fill="var(--ink-2)" fillOpacity="0.4" />
+        <circle cx="204" cy="93" r="4" fill="var(--ink-2)" fillOpacity="0.7" />
+        <circle cx="226" cy="93" r="4" fill="var(--ink-2)" fillOpacity="0.7" />
+        <rect x="189" y="67" width="53" height="33" rx="2" fill="none" stroke="var(--coral)" strokeWidth="1.5" />
+        <rect x="189" y="58" width="20" height="7" rx="1.5" fill="var(--coral)" />
+      </g>
+    </>
+  );
+}
+
+// A row of identical parts on a belt; the third has a defect, outlined with its heatmap.
+function Parts() {
+  return (
+    <>
+      <path d="M16 100H344" stroke="var(--line-strong)" />
+      {[70, 143, 216, 289].map(x => (
+        <g key={x}>
+          <circle cx={x} cy="60" r="28" fill="var(--surface)" stroke={x === 216 ? 'var(--ink-2)' : 'var(--tone)'} strokeOpacity="0.7" strokeWidth="1.5" />
+          <circle cx={x} cy="60" r="19" fill="none" stroke="var(--line-strong)" />
+          <circle cx={x} cy="60" r="8" fill="var(--surface-2)" stroke="var(--ink-2)" strokeOpacity="0.5" />
+          <circle cx={x} cy="108" r="3" fill={x === 216 ? 'var(--coral)' : 'var(--accent)'} />
+        </g>
+      ))}
+      <circle cx="230" cy="48" r="14" fill="var(--coral)" fillOpacity="0.16" />
+      <circle cx="231" cy="47" r="8.5" fill="var(--coral)" fillOpacity="0.32" />
+      <path d="M224 42l5 4-1 4 7 5" fill="none" stroke="var(--ink)" strokeWidth="1.5" />
+      <path d="M182 34v-8h10M240 26h10v8M250 86v8h-10M192 94h-10v-8" fill="none" stroke="var(--ink)" strokeWidth="1.5" />
       <rect className="art-scan" x="30" y="10" width="300" height="1.5" fill="var(--tone)" />
     </>
   );
@@ -166,6 +220,8 @@ function Kanban() {
 
 const ART: Record<string, (p: { seed: string }) => React.ReactNode> = {
   enset: () => <Leaf />,
+  'mot-tracker': () => <Tracker />,
+  'edge-anomaly-inspector': () => <Parts />,
   'hope-lounge': p => <Qr {...p} />,
   'evaluation-dashboard': p => <Dashboard {...p} />,
   'internship-hub': () => <Hub />,

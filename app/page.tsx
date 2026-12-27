@@ -169,7 +169,7 @@ export default function Home() {
       </section>
 
       <section id="work" className="section wrap" aria-labelledby="work-title">
-        <SectionHead id="work" index="04" label="Selected work" title="Shipped" accent="systems" lede="One study in preparation and five builds: client, university, tooling and open source." />
+        <SectionHead id="work" index="04" label="Selected work" title="Shipped" accent="systems" lede="One study in preparation and seven builds: computer vision, client, university, tooling and open source." />
         <ol className="cards three">
           <li id="research" className="card work research spot" data-reveal style={{ '--tone': TONES[0], '--i': 0 } as React.CSSProperties}>
             <WorkArt slug="enset" />
@@ -183,7 +183,7 @@ export default function Home() {
             </div>
           </li>
           {featured.map((p, i) => (
-            <li key={p.slug} className="card work spot" data-reveal style={{ '--tone': TONES[(i + 1) % 4], '--i': (i + 1) % 3 } as React.CSSProperties}>
+            <li key={p.slug} className={p.wide ? 'card work spot wide' : 'card work spot'} data-reveal style={{ '--tone': TONES[(i + 1) % 4], '--i': (i + 1) % 3 } as React.CSSProperties}>
               <WorkArt slug={p.slug} />
               <div className="work-body">
                 <p className="card-idx">{pad(i + 2)} <span>{p.kind}</span></p>
