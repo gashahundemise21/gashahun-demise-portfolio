@@ -25,7 +25,7 @@ export default function Projects() {
         {projects.map(p => (
           <li key={p.slug}>
             <Link href={'/projects/' + p.slug}>
-              <span className="more-kind">{p.kind}{p.period && <> · {p.period}</>}</span>
+              <span className="more-kind">{p.kind}{p.period && <> · {p.period}</>}{p.demo && <> · live demo</>}</span>
               <span className="more-name">{p.name}</span>
               <span className="more-summary">{p.summary}</span>
               <ArrowRight size={18} aria-hidden="true" />

@@ -107,6 +107,7 @@ export type Project = {
   links: Link[];
   evidence: string;
   featured: boolean; // shown in the home page grid
+  demo?: boolean; // the project page has a working demo
   wide?: boolean; // spans two columns on desktop, so the home page grid has no gap
 };
 
@@ -355,10 +356,11 @@ export const projects: Project[] = [
       { heading: 'Build', body: ['Random numbers come from the Web Crypto API. Values that would cause modulo bias are drawn again, and the result is shuffled with the same source. History lives in memory and disappears with the tab.'] },
       { heading: 'Results', body: ['Vitest tests cover the generator, the strength meter and the interface. The meter looks only at length and character types, so it is a guide.'] },
     ],
-    outcome: 'Public code. No hosted demo.',
+    outcome: 'Public code, with a live demo on this page.',
     links: [{ label: 'Repository', href: 'https://github.com/gashahundemise21/secure-password-generator-app' }],
-    evidence: 'Public repository.',
+    evidence: 'Public repository. The demo follows the same rules.',
     featured: false,
+    demo: true,
   },
 ];
 

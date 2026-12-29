@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { projects } from '@/lib/content';
 import { TrackedLink } from '@/components/TrackedLink';
+import { PasswordDemo } from '@/components/PasswordDemo';
 import { SystemDiagram } from '@/components/SystemDiagram';
 import { SoonButton } from '@/components/SoonButton';
 
@@ -41,6 +42,7 @@ export default async function ProjectPage({ params }: Params) {
 
       <div className="case-layout">
         <div className="case-main">
+          {p.demo && <PasswordDemo />}
           <SystemDiagram project={p} />
           {p.sections.map((s, i) => (
             <section key={s.heading}>

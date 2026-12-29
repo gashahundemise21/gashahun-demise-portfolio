@@ -87,6 +87,37 @@ try {
   await page.waitForFunction(() => document.querySelector('.rail a[aria-current]')?.getAttribute('href') === '#experience');
   assert.equal(await page.locator('#main-nav a[aria-current]').innerText().then(t => t.toLowerCase()), 'experience');
 
+  // Password generator demo: makes, changes and copies a password without any request.
+  {
+    const demoContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, permissions: ['clipboard-read', 'clipboard-write'] });
+    const demo = await demoContext.newPage();
+    demo.on('pageerror', e => errors.push(e.message));
+    await demo.goto(base + '/projects/password-generator', { waitUntil: 'networkidle' });
+    const password = () => demo.locator('#demo output').first().innerText();
+    const requests = [];
+    demo.on('request', r => requests.push(r.url()));
+    const first = await password();
+    assert.equal(first.length, 16);
+    await demo.getByRole('button', { name: 'Generate' }).click();
+    assert.notEqual(await password(), first);
+    assert.equal(await demo.locator('.demo-history code').innerText(), first, 'the earlier password is listed');
+    await demo.waitForTimeout(900);
+    assert.equal(await demo.locator('.demo-password').innerText().then(t => t.replace(/\s/g, '')), await password(), 'the settled characters are the password');
+    await demo.getByRole('button', { name: 'Copy', exact: true }).click();
+    await demo.getByRole('button', { name: 'Copied' }).waitFor();
+    assert.equal(await demo.evaluate(() => navigator.clipboard.readText()), await password());
+    await demo.locator('#demo-length').fill('64');
+    assert.equal((await password()).length, 64);
+    for (const name of ['Uppercase', 'Lowercase', 'Symbols']) await demo.getByLabel(name).uncheck();
+    assert.match(await password(), /^[0-9]{64}$/);
+    assert.ok(await demo.getByLabel('Numbers').isDisabled(), 'the last character type stays on');
+    await demo.getByRole('button', { name: 'Clear' }).click();
+    assert.equal(await demo.locator('.demo-history').count(), 0);
+    assert.deepEqual(requests, [], 'the demo sends nothing');
+    assert.deepEqual(await demo.evaluate(() => Object.keys(localStorage).concat(Object.keys(sessionStorage)).filter(k => k !== 'theme')), [], 'the demo stores nothing');
+    await demoContext.close();
+  }
+
   // Day / Night switch: flips the theme, marks the pressed button, and survives a reload.
   const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
   for (const [label, value] of [['Day', 'light'], ['Night', 'dark'], ['Day', 'light']]) {
@@ -180,7 +211,7 @@ try {
   fs.writeFileSync(outputDir + '/opengraph.png', await image.body());
   for (const route of ['/sitemap.xml', '/robots.txt', '/icon.svg']) assert.equal((await page.request.get(base + route)).status(), 200, route);
   assert.deepEqual(errors, []);
-  console.log('PASS: 11 routes × Day/Night (system theme) with axe WCAG A/AA; theme switch and persistence; tool strip; skill map tour; section markers; scroll reveal (and none under reduced motion); withheld figures absent from rendered pages; internal links and anchors; legacy redirects; resume/contact; 4 widths × 3 pages without overflow; mobile menu; reduced motion; 404; skip link; OG image; sitemap; robots; no page errors.');
+  console.log('PASS: 11 routes × Day/Night (system theme) with axe WCAG A/AA; theme switch and persistence; tool strip; skill map tour; section markers; password generator demo; scroll reveal (and none under reduced motion); withheld figures absent from rendered pages; internal links and anchors; legacy redirects; resume/contact; 4 widths × 3 pages without overflow; mobile menu; reduced motion; 404; skip link; OG image; sitemap; robots; no page errors.');
 } finally {
   await browser.close();
 }

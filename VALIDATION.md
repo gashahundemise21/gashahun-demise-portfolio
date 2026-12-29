@@ -95,3 +95,9 @@ Vercel analytics is active. The real dashboard was observed with 1 visitor and 2
 - `npm run lint`, `npm run typecheck`, `npm test` (3), `npm run build`: pass. `npm run test:browser`: every check passes, run in parallel parts with Chromium, with zero axe WCAG A/AA violations on 11 routes in both themes. New checks: the map tours, stops when an area is chosen and resumes on Play; the section markers follow the reader; reduced motion stops the tour and the running light.
 - `npm run test:metadata`: pass. Local desktop observation: CLS 0, LCP 188 ms.
 - Screenshots reviewed in Night at 360, 390, 1280, 1440 and 1920 px and in Day at 1366 px.
+
+## Password generator demo — 29 December 2026
+
+- `npm run lint`, `npm run typecheck`, `npm test` (9), `npm run build`: pass. New unit tests cover every length from 4 to 64, chosen types only, look-alikes, repeats, even random numbers, rejected biased values, no use of `Math.random` for a password, and the strength rules.
+- `npm run test:browser`: every check passes, run in parallel parts with Chromium, with zero axe WCAG A/AA violations on 11 routes in both themes. New checks: generate, copy, change length and types, clear, and no request or storage while the demo is used.
+- Screenshots reviewed in Night at 390 and 1366 px and in Day at 360 and 1366 px.

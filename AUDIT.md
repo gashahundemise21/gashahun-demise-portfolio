@@ -88,3 +88,7 @@ Requested by the owner: take some references from a portfolio they chose (https:
 
 - **Ideas used.** A map of the stack by area, a light that runs along the process steps, and markers for the current section. All code and drawing is original, in this site's own colours and dot style, and the map uses the existing `skills` list.
 - **Not used.** That site's text, colours, images and name-in-particles hero.
+
+## Password generator demo — 29 December 2026
+
+Requested by the owner. A working demo on the Secure Password Generator page, written from the public repository `secure-password-generator-app`: same character sets, look-alike list, length range (4–64) and strength rules, and the same use of the Web Crypto API with rejection sampling and a Fisher–Yates shuffle. The page's outcome changed from "No hosted demo" to "with a live demo on this page". The session list shows the last 5 passwords; the repository's app shows 10.

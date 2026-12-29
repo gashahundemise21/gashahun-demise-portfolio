@@ -193,7 +193,10 @@ export default function Home() {
             </li>
           ))}
         </ol>
-        <Link className="text-link more" href="/projects">All projects and case studies <ArrowRight size={15} aria-hidden="true" /></Link>
+        <p className="work-links">
+          <Link className="text-link more" href="/projects">All projects and case studies <ArrowRight size={15} aria-hidden="true" /></Link>
+          <Link className="text-link more" href="/projects/password-generator">Try the password generator <ArrowRight size={15} aria-hidden="true" /></Link>
+        </p>
       </section>
 
       <section id="process" className="section wrap" aria-labelledby="process-title">
