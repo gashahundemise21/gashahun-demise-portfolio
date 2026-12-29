@@ -17,6 +17,8 @@ const config: NextConfig = {
   async headers() {
     return [
       { source: '/resume/:file*.pdf', headers: [{ key: 'Content-Disposition', value: 'attachment; filename="Gashahun-Demise-Resume.pdf"' }] },
+      // Artwork keeps its file name when it is rendered again, so cache it for a day, not forever.
+      { source: '/art/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] },
       {
         source: '/(.*)',
         headers: [

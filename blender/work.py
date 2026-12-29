@@ -76,7 +76,7 @@ def enset(k):
                 col, h, e = mix(c['body2'], c['body'], rnd.random() * .8), .03 + .04 * rnd.random(), 0
             items.append((x, y, h / 2, s * .86, s * .86, h, col, e))
     k.boxes('px', items, bevel=0.012)
-    k.boxes('scan', [(-0.55, 0, .78, .07, 4.9, .07, c['accent'], 1.6 * g), (-.55, -2.45, .36, .16, .16, .95, c['raise']), (-.55, 2.45, .36, .16, .16, .95, c['raise'])], bevel=.02)
+    k.boxes('scan', [(-0.55, 0, .78, .07, 4.9, .07, c['accent'] if g else c['ink'], 1.6 * g), (-.55, -2.45, .36, .16, .16, .95, c['raise']), (-.55, 2.45, .36, .16, .16, .95, c['raise'])], bevel=.02)
     for sx in (-1, 1):
         for sy in (-1, 1):
             x, y = 1.5 + sx * .95, .15 + sy * .85

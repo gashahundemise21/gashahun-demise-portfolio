@@ -146,7 +146,8 @@ try {
   await page.goto(base, { waitUntil: 'networkidle' });
   await page.waitForTimeout(1500);
   assert.equal(await page.locator('.stage.turning').count(), 0, 'sculpture stays still under reduced motion');
-  assert.ok(new Set(heroRequests).size <= 1, 'only the still is requested');
+  // Frame 10 is the still. The other theme's still may be rechecked if this browser has cached it.
+  assert.deepEqual(heroRequests.filter(u => !u.endsWith('-10.webp')), [], 'no turntable frames under reduced motion');
   assert.equal(await page.evaluate(() => [...document.querySelectorAll('[data-reveal]')].every(e => getComputedStyle(e).opacity === '1')), true, 'reduced motion shows every section without scrolling');
   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto');
   const missing = await page.goto(base + '/missing-page');
