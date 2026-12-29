@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Database, Gauge, Layers, Mail, ScanEye } from 'lucide-react';
 import { Github, Linkedin } from '@/components/BrandIcons';
@@ -63,7 +64,8 @@ export default function Home() {
               <span className="meta-item"><span className="live" aria-hidden="true" />{hero.eyebrow}</span>
               <span className="meta-item"><span className="sep" aria-hidden="true" />Addis Ababa <LocalTime /></span>
             </p>
-            <h1 id="hero-title">{profile.name}</h1>
+            <h1 id="hero-title"><span className="name-color">{profile.name}</span></h1>
+            <p className="headline">{hero.headline.split(' | ').map((part, i, all) => <Fragment key={part}><span>{part}{i < all.length - 1 && <i> |</i>}</span>{' '}</Fragment>)}</p>
             <p className="statement">{hero.statement[0]} <em>{hero.statement[1]}</em> {hero.statement[2]}</p>
             <p className="hero-sub">{hero.sub}</p>
             <div className="actions">

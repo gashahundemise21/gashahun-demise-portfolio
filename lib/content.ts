@@ -19,6 +19,8 @@ export const profile = {
 
 export const hero = {
   eyebrow: 'AI engineer · Computer vision researcher',
+  // The owner's own headline, shown under the name. Lines break only between the parts.
+  headline: 'Researcher @ EAII | AI/ML | RL & Frontier AI Evaluation | Full-stack Developer',
   // Rendered with the middle phrase highlighted.
   statement: ['Computer vision models, the', 'evaluations', 'that prove them, and the software that ships them.'] as const,
   sub: 'Researcher at the Ethiopian Artificial Intelligence Institute. On contract, I build RL environments and graders for frontier-model training.',

@@ -54,6 +54,14 @@ try {
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(base, { waitUntil: 'networkidle' });
 
+  // Name and headline: colours pass slowly through the name, and the headline is the owner's own wording.
+  assert.equal(await page.locator('h1').innerText(), 'Gashahun Demise');
+  assert.equal(await page.locator('.headline').innerText(), 'Researcher @ EAII | AI/ML | RL & Frontier AI Evaluation | Full-stack Developer');
+  const colours = () => page.locator('.name-color').evaluate(e => getComputedStyle(e).backgroundPositionX);
+  const colourBefore = await colours();
+  await page.waitForTimeout(300);
+  assert.notEqual(await colours(), colourBefore, 'the colours of the name move');
+
   // Tool strip: moves left, keeps moving under the mouse, and a click pauses and restarts it.
   const stripMoves = async () => {
     const left = () => page.evaluate(() => document.querySelector('.strip-track').getBoundingClientRect().left);
@@ -222,6 +230,7 @@ try {
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(base, { waitUntil: 'networkidle' });
+  assert.equal(await page.locator('.name-color').evaluate(e => getComputedStyle(e).animationName), 'none', 'the name is still under reduced motion');
   assert.equal(await page.evaluate(() => [...document.querySelectorAll('[data-reveal]')].every(e => getComputedStyle(e).opacity === '1')), true, 'reduced motion shows every section without scrolling');
   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto');
   await page.locator('.map').scrollIntoViewIfNeeded();
@@ -240,7 +249,7 @@ try {
   fs.writeFileSync(outputDir + '/opengraph.png', await image.body());
   for (const route of ['/sitemap.xml', '/robots.txt', '/icon.svg']) assert.equal((await page.request.get(base + route)).status(), 200, route);
   assert.deepEqual(errors, []);
-  console.log('PASS: 11 routes × Day/Night (system theme) with axe WCAG A/AA; theme switch and persistence; tool strip and names on hover; logos; skill map tour; section markers; password generator demo; scroll reveal (and none under reduced motion); withheld figures absent from rendered pages; internal links and anchors; legacy redirects; resume/contact; 4 widths × 3 pages without overflow; mobile menu; reduced motion; 404; skip link; OG image; sitemap; robots; no page errors.');
+  console.log('PASS: 11 routes × Day/Night (system theme) with axe WCAG A/AA; theme switch and persistence; name colours and headline; tool strip and names on hover; logos; skill map tour; section markers; password generator demo; scroll reveal (and none under reduced motion); withheld figures absent from rendered pages; internal links and anchors; legacy redirects; resume/contact; 4 widths × 3 pages without overflow; mobile menu; reduced motion; 404; skip link; OG image; sitemap; robots; no page errors.');
 } finally {
   await browser.close();
 }

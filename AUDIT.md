@@ -100,3 +100,7 @@ Requested by the owner: logos in place of the framework names, with the names in
 ## Names in the moving strip — 29 December 2026
 
 Requested by the owner: show a tool's name when the mouse is over its logo in the moving strip, as in the skill map. Names come from `skills`; nothing was added.
+
+## Name colours and headline — 29 December 2026
+
+Requested by the owner: a slow colour animation on the name, and the headline "Researcher @ EAII | AI/ML | RL & Frontier AI Evaluation | Full-stack Developer" after it. The wording is the owner's own. The colours are the site's existing ones. The space above the hero is smaller, so the logo strip still fits on a 1366 × 900 screen.

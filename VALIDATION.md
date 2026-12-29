@@ -113,3 +113,9 @@ Vercel analytics is active. The real dashboard was observed with 1 visitor and 2
 - `npm run lint`, `npm run typecheck`, `npm test` (10), `npm run build`: pass.
 - `npm run test:browser`: every check passes, run in parallel parts with Chromium. New checks: with the mouse at rest, only the logo passing under it shows its name; the name changes as the logos pass; no name stays after the mouse leaves; all 31 logos have their own name.
 - Touch at 390 px, by script: a tap pauses the strip and shows the name, a tap on another logo shows that one, and a second tap on it starts the strip again.
+
+## Name colours and headline — 29 December 2026
+
+- `npm run lint`, `npm run typecheck`, `npm test` (10), `npm run build`: pass.
+- `npm run test:browser`: every check passes, run in parallel parts with Chromium. New checks: the exact headline, the colours of the name move, and they stay still under reduced motion.
+- Screenshots reviewed at 320, 390 and 1366 px, and the name at eight points of the colour loop in both themes.
