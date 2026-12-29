@@ -8,7 +8,7 @@ Use Node 22+ and npm. `npm ci`, then `npm run dev`. Validation: `npm run lint`, 
 
 ## Content and evidence
 
-All copy and data live in `lib/content.ts`; pages and components only render it. To show a portrait in the hero, put the file in `public/` and set `profile.photo` (for example `'/portrait.jpg'`); a 4:5 crop of at least 900 px wide works best. See AUDIT.md for sources.
+All copy and data live in `lib/content.ts`; pages and components only render it. See AUDIT.md for sources.
 The enset study is unpublished: the site shows only its title and a teaser, and every "see the study" control opens an "It will be opened soon" popover (`components/SoonButton.tsx`). Keep results out of the source until the paper is public.
 `profile.resume` is `null` because the previous PDF was removed from `public/resume/`. The site then offers
 "Request resume" by email. To publish a resume, add the approved PDF under `public/resume/` and set the path.
@@ -35,10 +35,7 @@ Official guide: https://vercel.com/docs/analytics/quickstart
 - `components/SystemDiagram.tsx`: architecture lanes drawn from each project's documentation.
 - `app/globals.css`: Day and Night design tokens (Night shares its teal and coral with the GitHub profile artwork), responsive and reduced-motion styles. Space Grotesk (headings), Inter (body) and JetBrains Mono (labels), all OFL, are self-hosted through `next/font`.
 - `lib/theme.ts`, `components/ThemeToggle.tsx`: Day / Night switch. Without a stored choice the site follows the system theme; a small script in `<head>` sets `data-theme` before first paint, so there is no flash.
-- `components/HeroStage.tsx`, `lib/stage.ts`: the hero sculpture, a turntable of 21 stills per theme rendered in Blender. Every visitor gets one still; with a mouse, a wide screen and motion allowed, the other frames load after the page and the sculpture turns to follow the pointer.
-- `components/WorkArt.tsx`, `components/ThemedArt.tsx`: one Blender scene per project, in Day and Night versions. Decorative illustrations, not data. Browsers download only the active theme.
-- `components/HeroField.tsx`: the canvas dot field behind the hero; it pauses off-screen and draws one still frame under reduced motion.
-- `blender/`: the scripts that build and render all of this artwork. See `blender/README.md`.
+- `components/HeroField.tsx`, `components/WorkArt.tsx`: decorative illustrations, not data. HeroField is a canvas dot field with a moving viewfinder; it pauses off-screen and draws one still frame under reduced motion. WorkArt draws one small SVG scene per project.
 - `components/Effects.tsx`, `components/CountUp.tsx`: scroll reveals (`data-reveal`), the pointer spotlight on cards, and the track-record count-up. Reveals only hide content when the `<head>` script has added the `js` class, and everything shows at once under reduced motion.
 - `components/LocalTime.tsx`, `components/ScrollProgress.tsx`: Addis Ababa clock and the reading-progress bar.
 - `next.config.ts`: security headers and redirects from the old `/skills`, `/experience`, `/education` and `/projects/enset` URLs.

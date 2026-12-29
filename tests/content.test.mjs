@@ -26,12 +26,3 @@ test('a configured resume must exist and be a PDF', () => {
   const pdf = fs.readFileSync('public' + m[2]);
   assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
 });
-
-test('a configured portrait must exist, and every project has its artwork in both themes', () => {
-  const photo = content.match(/photo: (null|'([^']+)')/);
-  assert.ok(photo, 'profile.photo is declared');
-  if (photo[1] !== 'null') assert.ok(fs.statSync('public' + photo[2]).size > 0);
-  const slugs = ['enset', ...[...content.matchAll(/^    slug: '([^']+)'/gm)].map(m => m[1])];
-  assert.ok(slugs.length > 1);
-  for (const slug of slugs) for (const theme of ['night', 'day']) assert.ok(fs.existsSync(`public/art/work/${slug}-${theme}.webp`), `${slug} ${theme}`);
-});

@@ -6,7 +6,6 @@ import { projects } from '@/lib/content';
 import { TrackedLink } from '@/components/TrackedLink';
 import { SystemDiagram } from '@/components/SystemDiagram';
 import { SoonButton } from '@/components/SoonButton';
-import { WorkArt } from '@/components/WorkArt';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -34,13 +33,10 @@ export default async function ProjectPage({ params }: Params) {
   return (
     <main id="main" className="case wrap">
       <Link className="text-link back" href="/#work"><ArrowLeft size={16} aria-hidden="true" /> Selected work</Link>
-      <header className="case-head with-art">
-        <div>
-          <p className="label">{p.kind}{p.period && <> · {p.period}</>}</p>
-          <h1>{p.name}</h1>
-          <p className="paper-dek">{p.summary}</p>
-        </div>
-        <WorkArt slug={p.slug} />
+      <header className="case-head">
+        <p className="label">{p.kind}{p.period && <> · {p.period}</>}</p>
+        <h1>{p.name}</h1>
+        <p className="paper-dek">{p.summary}</p>
       </header>
 
       <div className="case-layout">

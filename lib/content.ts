@@ -15,9 +15,6 @@ export const profile = {
   // Set to a path under public/ (for example '/resume/gashahun-demise-resume.pdf') once an
   // approved, current resume is placed there. While null, the site offers the resume on request.
   resume: null as string | null,
-  // Set to a path under public/ (for example '/portrait.jpg') to show a portrait on the input pane
-  // of the hero sculpture. While null, the pane shows the leaf from the Blender render.
-  photo: '/portrait.jpg' as string | null,
 };
 
 export const hero = {
