@@ -81,3 +81,10 @@ Requested by the owner: remove the GPA, update the projects from the current Git
 - **Skills.** PyTorch, ONNX Runtime, object tracking, anomaly detection and Vitest added, each used in a repository above or in TaskFlow.
 - **Not added.** `javascript-amazon-project` (its first commit is "Add the starting files", so it appears to build on starter code) and `amb_cafe_project` (no description).
 - **Unchanged rules.** The enset study still shows only its title, question and teaser, and the resume stays on request.
+
+## Skill map and motion — 29 December 2026
+
+Requested by the owner: take some references from a portfolio they chose (https://fitsum-teal.vercel.app), but not its colours. Presentation only; no facts, figures or claims were added.
+
+- **Ideas used.** A map of the stack by area, a light that runs along the process steps, and markers for the current section. All code and drawing is original, in this site's own colours and dot style, and the map uses the existing `skills` list.
+- **Not used.** That site's text, colours, images and name-in-particles hero.

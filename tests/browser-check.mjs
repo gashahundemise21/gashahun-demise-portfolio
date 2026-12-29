@@ -69,6 +69,24 @@ try {
   await page.locator('.strip').click();
   assert.ok(await stripMoves() > 10, 'a second click restarts it');
 
+  // Skill map: tours the areas by itself; choosing one shows it and stops the tour, Play resumes it.
+  const area = () => page.locator('.map-groups button[aria-pressed="true"]').innerText();
+  await page.locator('.map').scrollIntoViewIfNeeded();
+  await page.locator('.map.touring').waitFor();
+  assert.match(await area(), /^All areas/);
+  await page.waitForFunction(() => document.querySelector('.map-groups button[aria-pressed="true"]').textContent.startsWith('Languages'), null, { timeout: 8000 });
+  await page.getByRole('button', { name: /^Computer vision/ }).click();
+  assert.match(await area(), /^Computer vision/);
+  await page.waitForTimeout(4600);
+  assert.match(await area(), /^Computer vision/, 'the tour stops once an area is chosen');
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  await page.waitForFunction(() => document.querySelector('.map-groups button[aria-pressed="true"]').textContent.startsWith('AI evaluation'), null, { timeout: 8000 });
+
+  // Section markers: the menu and the left rail follow the reader.
+  await page.locator('#experience').evaluate(e => scrollTo({ top: e.offsetTop, behavior: 'instant' }));
+  await page.waitForFunction(() => document.querySelector('.rail a[aria-current]')?.getAttribute('href') === '#experience');
+  assert.equal(await page.locator('#main-nav a[aria-current]').innerText().then(t => t.toLowerCase()), 'experience');
+
   // Day / Night switch: flips the theme, marks the pressed button, and survives a reload.
   const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
   for (const [label, value] of [['Day', 'light'], ['Night', 'dark'], ['Day', 'light']]) {
@@ -146,6 +164,10 @@ try {
   await page.goto(base, { waitUntil: 'networkidle' });
   assert.equal(await page.evaluate(() => [...document.querySelectorAll('[data-reveal]')].every(e => getComputedStyle(e).opacity === '1')), true, 'reduced motion shows every section without scrolling');
   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto');
+  await page.locator('.map').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(5000);
+  assert.match(await page.locator('.map-groups button[aria-pressed="true"]').innerText(), /^All areas/, 'no tour under reduced motion');
+  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.step-dot')).animationName), 'none');
   const missing = await page.goto(base + '/missing-page');
   assert.equal(missing.status(), 404);
   await Promise.all([page.waitForURL(base + '/'), page.getByRole('link', { name: 'Return home' }).click()]);
@@ -158,7 +180,7 @@ try {
   fs.writeFileSync(outputDir + '/opengraph.png', await image.body());
   for (const route of ['/sitemap.xml', '/robots.txt', '/icon.svg']) assert.equal((await page.request.get(base + route)).status(), 200, route);
   assert.deepEqual(errors, []);
-  console.log('PASS: 11 routes × Day/Night (system theme) with axe WCAG A/AA; theme switch and persistence; scroll reveal (and none under reduced motion); withheld figures absent from rendered pages; internal links and anchors; legacy redirects; resume/contact; 4 widths × 3 pages without overflow; mobile menu; reduced motion; 404; skip link; OG image; sitemap; robots; no page errors.');
+  console.log('PASS: 11 routes × Day/Night (system theme) with axe WCAG A/AA; theme switch and persistence; tool strip; skill map tour; section markers; scroll reveal (and none under reduced motion); withheld figures absent from rendered pages; internal links and anchors; legacy redirects; resume/contact; 4 widths × 3 pages without overflow; mobile menu; reduced motion; 404; skip link; OG image; sitemap; robots; no page errors.');
 } finally {
   await browser.close();
 }

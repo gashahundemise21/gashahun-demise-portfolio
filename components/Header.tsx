@@ -5,6 +5,7 @@ import { Menu, X } from 'lucide-react';
 import { profile } from '@/lib/content';
 import { ScrollProgress } from '@/components/ScrollProgress';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { useActiveSection } from '@/lib/useActiveSection';
 
 const links = [
   ['Capabilities', '/#skills'],
@@ -13,8 +14,11 @@ const links = [
   ['Research', '/#research'],
   ['Contact', '/#contact'],
 ] as const;
+// Every home section, so that a link is only marked while the reader is in its own section.
+const sections = ['signal', 'skills', 'experience', 'work', 'process', 'contact'];
 
 export function Header() {
+  const section = useActiveSection(sections);
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLButtonElement>(null);
 
@@ -47,7 +51,7 @@ export function Header() {
         </button>
         <nav id="main-nav" className={open ? 'nav open' : 'nav'} aria-label="Main navigation">
           {links.map(([name, href]) => (
-            <Link key={href} href={href} onClick={() => setOpen(false)}>{name}</Link>
+            <Link key={href} href={href} aria-current={section && href === '/#' + section ? 'location' : undefined} onClick={() => setOpen(false)}>{name}</Link>
           ))}
         </nav>
         <ThemeToggle />

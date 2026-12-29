@@ -88,3 +88,10 @@ Vercel analytics is active. The real dashboard was observed with 1 visitor and 2
 
 - Requested by the owner: the frameworks and libraries should move horizontally. The strip already scrolled at 59 px/s but stopped under the mouse. It now moves at 102 px/s, keeps moving under the mouse, and pauses on a click. Nothing else changed.
 - `npm run lint`, `npm run typecheck`, `npm test` (3), `npm run build`: pass. `npm run test:browser`: every check passes, run in parallel parts with Chromium, with new checks for the strip. `npm run test:metadata`: pass; CLS 0, LCP 164 ms.
+
+## Skill map and motion — 29 December 2026
+
+- Skill map, running light on the process steps, and current-section markers in the header and left margin.
+- `npm run lint`, `npm run typecheck`, `npm test` (3), `npm run build`: pass. `npm run test:browser`: every check passes, run in parallel parts with Chromium, with zero axe WCAG A/AA violations on 11 routes in both themes. New checks: the map tours, stops when an area is chosen and resumes on Play; the section markers follow the reader; reduced motion stops the tour and the running light.
+- `npm run test:metadata`: pass. Local desktop observation: CLS 0, LCP 188 ms.
+- Screenshots reviewed in Night at 360, 390, 1280, 1440 and 1920 px and in Day at 1366 px.

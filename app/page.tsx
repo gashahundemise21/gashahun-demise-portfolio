@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Database, Gauge, Layers, Mail, ScanEye } from 'lucide-react';
 import { Github, Linkedin } from '@/components/BrandIcons';
 import { availability, capabilities, education, enset, experience, hero, process, profile, projects, signal, skills, toolStrip } from '@/lib/content';
+import { SectionRail } from '@/components/SectionRail';
+import { SkillMap } from '@/components/SkillMap';
 import { SoonButton } from '@/components/SoonButton';
 import { ResumeLink } from '@/components/ResumeLink';
 import { ToolStrip } from '@/components/ToolStrip';
@@ -51,6 +53,7 @@ export default function Home() {
     <main id="main">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
 
+      <SectionRail />
       <section className="hero" aria-labelledby="hero-title">
         <HeroField />
         <div className="wrap hero-inner">
@@ -116,6 +119,7 @@ export default function Home() {
             );
           })}
         </ol>
+        <div data-reveal><SkillMap groups={skills} /></div>
         <details className="toolkit" data-reveal>
           <summary>Full toolkit <span>{skills.reduce((n, s) => n + s.items.length, 0)} tools</span></summary>
           <dl>

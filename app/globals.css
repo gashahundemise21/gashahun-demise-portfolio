@@ -135,8 +135,8 @@ strong { font-weight: 700; color: var(--ink); }
   color: var(--ink-2); transition: color .15s;
 }
 .nav a::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .2s; }
-.nav a:hover { color: var(--ink); }
-.nav a:hover::after { transform: scaleX(1); }
+.nav a:hover, .nav a[aria-current] { color: var(--ink); }
+.nav a:hover::after, .nav a[aria-current]::after { transform: scaleX(1); }
 .theme-toggle { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line-strong); border-radius: var(--radius); }
 .theme-toggle button {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 10px; border: 0; border-radius: 2px;
@@ -146,6 +146,20 @@ strong { font-weight: 700; color: var(--ink); }
 .theme-toggle button:hover { color: var(--ink); }
 .theme-toggle button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
 .menu-toggle { display: none; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); width: 42px; height: 42px; place-items: center; cursor: pointer; }
+
+/* Section markers in the left margin; only on screens wide enough to have one. */
+.rail { display: none; }
+@media (min-width: 1440px) {
+  .rail { display: block; position: fixed; z-index: 20; left: 28px; top: 50%; transform: translateY(-50%); }
+  .rail a { display: flex; align-items: center; gap: 10px; min-height: 30px; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); transition: color .2s; }
+  .rail-tick { width: 14px; height: 1px; background: var(--line-strong); transition: width .25s, background .25s; }
+  .rail a:hover, .rail a[aria-current] { color: var(--ink); }
+  .rail a:hover .rail-tick, .rail a[aria-current] .rail-tick { width: 26px; background: var(--accent); }
+  .rail-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (min-width: 1680px) {
+  .rail a:hover .rail-name, .rail a[aria-current] .rail-name { position: static; width: auto; height: auto; clip: auto; }
+}
 
 /* ---------- Buttons and links ---------- */
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -296,6 +310,31 @@ strong { font-weight: 700; color: var(--ink); }
 .capability:hover .cap-icon { transform: translateY(-2px) rotate(-4deg); border-color: var(--tone); }
 .spot:hover { background-image: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent-rgb) / 0.09), transparent 65%); border-color: var(--line-accent); }
 
+/* Skill map */
+.map { display: grid; grid-template-columns: 290px minmax(0, 1fr); margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.map-side { padding: 22px 0 14px; border-right: 1px solid var(--line); }
+.map-side .minor { padding: 0 22px; line-height: 1.6; }
+.map-groups button {
+  position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 46px; padding: 8px 22px;
+  background: none; border: 0; border-top: 1px solid var(--line); color: var(--ink-2); font: 500 0.92rem/1.3 var(--sans); text-align: left; cursor: pointer; transition: color .15s, background .15s;
+}
+.map-groups button:last-child { border-bottom: 1px solid var(--line); }
+.map-groups button span { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); }
+.map-groups button:hover { color: var(--ink); background: var(--bg-raise); }
+.map-groups button:focus-visible { outline-offset: -2px; }
+.map-groups button[aria-pressed='true'] { color: var(--accent); background: var(--accent-soft); }
+.map-groups button[aria-pressed='true'] span { color: var(--accent); }
+/* The line under the current area fills up while the tour waits on it. */
+.map-groups button[aria-pressed='true']::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent); transform-origin: left; }
+.map.touring .map-groups button[aria-pressed='true']::after { animation: hold var(--hold) linear both; }
+.map-view { position: relative; min-height: 470px; background: radial-gradient(var(--dot) 1px, transparent 1.5px) 0 0 / 22px 22px, var(--bg-raise); }
+.map-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; font-family: var(--mono); }
+.map-tour {
+  position: absolute; right: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 7px; min-height: 30px; padding: 0 11px; background: var(--surface); border: 1px solid var(--line-strong);
+  border-radius: var(--radius); color: var(--ink-2); font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: color .15s, border-color .15s;
+}
+.map-tour:hover { color: var(--accent); border-color: var(--accent); }
+
 /* Toolkit */
 .toolkit { margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .toolkit summary {
@@ -368,14 +407,16 @@ strong { font-weight: 700; color: var(--ink); }
 /* Process */
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; }
 .steps li { position: relative; padding-top: 66px; }
-.steps li:not(:last-child)::after { content: ''; position: absolute; top: 22px; left: 56px; right: -12px; height: 1px; background: linear-gradient(90deg, var(--accent), var(--line-strong) 60%); transform-origin: left; transition: transform 1s cubic-bezier(.2, .7, .2, 1) calc(var(--i, 0) * 120ms + .3s); }
+/* A light runs from step to step, and each number lights up as it arrives: 2 s a step, 8 s a round. */
+.steps li:not(:last-child)::after { content: ''; position: absolute; top: 21px; left: 56px; right: -12px; height: 3px; background: linear-gradient(90deg, transparent, var(--accent)) 160% 0 / 36% 3px no-repeat, linear-gradient(90deg, var(--line-accent-strong), var(--line-strong) 60%) 0 1px / 100% 1px no-repeat; transform-origin: left; animation: step-line 8s linear calc(var(--i, 0) * 2s + .7s) infinite backwards; transition: transform 1s cubic-bezier(.2, .7, .2, 1) calc(var(--i, 0) * 120ms + .3s); }
 .js .steps li[data-reveal]:not(.in)::after { transform: scaleX(0); }
 .step-dot {
   position: absolute; left: 0; top: 0; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
   border: 1px solid var(--line-strong); background: var(--bg); font-family: var(--mono); font-size: 0.72rem; color: var(--ink-2);
-  transition: border-color .2s, color .2s, box-shadow .2s;
+  transition: border-color .2s, color .2s, box-shadow .2s; animation: step-on 8s ease-out calc(var(--i, 0) * 2s) infinite;
 }
-.steps li:hover .step-dot { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 6px var(--accent-soft); }
+/* !important, because a running animation outranks a normal hover style. */
+.steps li:hover .step-dot { border-color: var(--accent) !important; color: var(--accent) !important; box-shadow: 0 0 0 6px var(--accent-soft) !important; }
 .steps h3 { font-size: 1.15rem; margin-bottom: 8px; }
 .steps p { font-size: 0.92rem; max-width: 32ch; }
 
@@ -491,6 +532,12 @@ strong { font-weight: 700; color: var(--ink); }
 .js [data-reveal].in { animation: reveal .8s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 90ms); }
 @keyframes reveal { from { opacity: 0; transform: translateY(22px); } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hold { from { transform: scaleX(0); } }
+@keyframes step-line { 0% { background-position: -60% 0, 0 1px; } 17%, 100% { background-position: 160% 0, 0 1px; } }
+@keyframes step-on {
+  0%, 25%, 100% { border-color: var(--line-strong); color: var(--ink-2); box-shadow: 0 0 0 0 transparent; }
+  4%, 15% { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 6px var(--accent-soft); }
+}
 @keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes art-scan { from { transform: translateY(0); } to { transform: translateY(96px); } }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
@@ -499,7 +546,8 @@ strong { font-weight: 700; color: var(--ink); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .js [data-reveal]:not(.in) { opacity: 1; transform: none; }
-  .strip-track { animation: none; }
+  .strip-track, .steps li::after, .step-dot { animation: none !important; }
+  .map-tour { display: none; }
   .art-scan { display: none; }
 }
 
@@ -538,6 +586,12 @@ strong { font-weight: 700; color: var(--ink); }
   .edu-note { grid-column: 1; }
   .edu-period { grid-column: 2; grid-row: 1; }
   .toolkit dl > div { grid-template-columns: minmax(0, 1fr); }
+  .map { grid-template-columns: minmax(0, 1fr); }
+  .map-side { padding: 20px 16px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .map-side .minor { padding: 0; }
+  .map-groups { display: flex; flex-wrap: wrap; gap: 8px; }
+  .map-groups button { width: auto; min-height: 38px; padding: 6px 12px; border: 1px solid var(--line-strong) !important; border-radius: var(--radius); font-size: 0.84rem; overflow: hidden; }
+  .map-view { min-height: 400px; }
   .index-list li a, .index-row { grid-template-columns: minmax(0, 1fr) 22px; gap: 4px 16px; }
   .index-list li a > span, .index-row > span { grid-column: 1; }
   .index-list li a > svg, .index-row > svg { grid-column: 2; grid-row: 1 / span 3; }
@@ -552,6 +606,8 @@ strong { font-weight: 700; color: var(--ink); }
   body { font-size: 15px; }
   .header-cta { display: none; }
   .hero-meta .sep { display: none; }
+  .map-groups { gap: 6px; }
+  .map-groups button { min-height: 34px; padding: 5px 9px; gap: 7px; font-size: 0.8rem; }
   .theme-toggle button { width: 34px; padding: 0; }
   .theme-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .cards.four, .cards.three, .steps { grid-template-columns: minmax(0, 1fr); }
