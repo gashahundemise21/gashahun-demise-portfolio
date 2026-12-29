@@ -8,19 +8,22 @@ export const profile = {
   name: 'Gashahun Demise',
   headline: 'AI Engineer · Computer Vision Researcher · Software Developer',
   location: 'Addis Ababa, Ethiopia',
+  timeZone: 'Africa/Addis_Ababa',
   email: 'gashahundemise21@gmail.com',
   github: 'https://github.com/gashahundemise21',
   linkedin: 'https://www.linkedin.com/in/gashahun-demise/',
   // Set to a path under public/ (for example '/resume/gashahun-demise-resume.pdf') once an
   // approved, current resume is placed there. While null, the site offers the resume on request.
   resume: null as string | null,
-  // A square photo under public/, shown in a circle in the hero and on the social card; null hides it.
-  photo: '/gashahun-demise.jpg' as string | null,
+  // Set to a path under public/ (for example '/portrait.jpg') to show a portrait on the input pane
+  // of the hero sculpture. While null, the pane shows the leaf from the Blender render.
+  photo: '/portrait.jpg' as string | null,
 };
 
 export const hero = {
   eyebrow: 'AI engineer · Computer vision researcher',
-  statement: 'Computer vision models, the evaluations that prove them, and the software that ships them.',
+  // Rendered with the middle phrase highlighted.
+  statement: ['Computer vision models, the', 'evaluations', 'that prove them, and the software that ships them.'] as const,
   sub: 'Researcher at the Ethiopian Artificial Intelligence Institute. On contract, I build RL environments and graders for frontier-model training.',
 };
 
@@ -28,10 +31,11 @@ export const hero = {
 // Track record. Project figures are the owner's own reported numbers (resume); the case studies
 // repeat them with that caveat.
 
-export const signal: { prefix?: string; value: string; label: string; source: string }[] = [
-  { value: '50%', label: 'less manual order-taking', source: 'Hope Lounge' },
-  { value: '85%+', label: 'more efficient monitoring and reporting', source: 'Hope Lounge' },
-  { prefix: 'up to', value: '30%', label: 'faster API responses', source: 'Evaluation dashboard' },
+// `fill` draws the meter under a percentage (0–1); counts have none.
+export const signal: { prefix?: string; value: string; label: string; source: string; fill?: number }[] = [
+  { value: '50%', label: 'less manual order-taking', source: 'Hope Lounge', fill: 0.5 },
+  { value: '85%+', label: 'more efficient monitoring and reporting', source: 'Hope Lounge', fill: 0.85 },
+  { prefix: 'up to', value: '30%', label: 'faster API responses', source: 'Evaluation dashboard', fill: 0.3 },
   { value: '2', label: 'frontier-AI training and evaluation contracts', source: 'Tensium · AfterQuery' },
 ];
 
@@ -61,6 +65,9 @@ export const capabilities = [
   },
 ];
 
+// The scrolling tool strip under the hero: a short pick from `skills`.
+export const toolStrip = ['Python', 'TensorFlow', 'Keras', 'PyTorch', 'OpenCV', 'TensorFlow Lite', 'ONNX Runtime', 'scikit-learn', 'Grad-CAM', 'RL environments', 'Deterministic graders', 'Docker', 'FastAPI', 'Django REST', 'React', 'Next.js', 'TypeScript', 'PostgreSQL', 'PyTest', 'CI/CD'];
+
 export const process = [
   { step: 'Define', text: 'Agree what “working” means: the metric, the failure cases, the data it has to handle.' },
   { step: 'Data', text: 'Labelling rules, QA and leak-free splits before the first training run.' },
@@ -88,16 +95,6 @@ export const enset = {
 
 export type CaseSection = { heading: string; body: string[] };
 
-export type Credit = { text: string; href: string };
-export type Media = {
-  card: string; // 16:10 image for the home page
-  alt: string;
-  caption: string;
-  credit?: Credit; // required by the dataset licences
-  // What the case study shows instead of the card image.
-  detail?: { image?: string; video?: string; width: number; height: number; alt: string; caption: string };
-};
-
 export type Project = {
   slug: string;
   name: string;
@@ -112,8 +109,8 @@ export type Project = {
   outcome: string;
   links: Link[];
   evidence: string;
-  featured: boolean; // shown on the home page
-  media?: Media; // real output or a real screen; projects without one are listed as text
+  featured: boolean; // shown in the home page grid
+  wide?: boolean; // spans two columns on desktop, so the home page grid has no gap
 };
 
 export const projects: Project[] = [
@@ -126,17 +123,6 @@ export const projects: Project[] = [
     credit: 'Open source',
     summary: 'Follows people and vehicles through video at 53 FPS on a laptop, level with BoT-SORT on MOT17.',
     stack: ['Python', 'YOLO11', 'NumPy', 'SciPy', 'OpenCV', 'TrackEval', 'PyTest', 'GitHub Actions'],
-    media: {
-      card: '/work/mot-tracker.webp',
-      alt: 'Street scene from above. Each pedestrian has a numbered box and a trail, with a red counting line and a shaded zone.',
-      caption: 'Tracker output on a public benchmark video. The overlay shows the speed of this run.',
-      credit: { text: 'Adapted from MOT17-04, CC BY-NC-SA 3.0', href: 'https://motchallenge.net/data/MOT17/' },
-      detail: {
-        video: '/work/mot-tracker.mp4', width: 720, height: 404,
-        alt: 'Short clip of pedestrians followed through a busy street, each keeping the same number.',
-        caption: 'Tracker output: identities, trails, a counting line and a zone. The overlay shows the speed of this run; 53 FPS is the benchmark median with the smallest detector.',
-      },
-    },
     diagram: {
       lanes: ['Detect', 'Track', 'Analyse'],
       nodes: [
@@ -173,17 +159,6 @@ export const projects: Project[] = [
     credit: 'Open source',
     summary: 'Finds manufacturing defects after seeing only good parts. 0.977 image AUROC on MVTec AD, from a file under 9 MB.',
     stack: ['Python', 'PyTorch', 'ONNX Runtime', 'OpenCV', 'NumPy', 'Gradio', 'PyTest', 'GitHub Actions'],
-    media: {
-      card: '/work/edge-anomaly-inspector.webp',
-      alt: 'Photos of a broken bottle, a cut hazelnut and a transistor with a bent lead, above heatmaps that outline each defect.',
-      caption: 'Product photos above, model heatmaps below.',
-      credit: { text: 'Adapted from MVTec AD, CC BY-NC-SA 4.0', href: 'https://www.mvtec.com/company/research/datasets/mvtec-ad' },
-      detail: {
-        image: '/work/edge-anomaly-results.webp', width: 1848, height: 814,
-        alt: 'Seven products in three rows: the photo, the true defect and the model heatmap. The heatmap for the scratched screw is faint.',
-        caption: 'Photo, true defect and model output for seven products.',
-      },
-    },
     diagram: {
       lanes: ['Learn', 'Compress', 'Inspect'],
       nodes: [
@@ -220,11 +195,6 @@ export const projects: Project[] = [
     credit: 'Team lead · frontend',
     summary: 'Scan, order, pay. A three-language QR menu and café dashboard, with public code and a live guest demo.',
     stack: ['React', 'Vite', 'Tailwind CSS', 'Django REST Framework', 'PostgreSQL', 'Chapa payments', 'Cloudinary', 'Kafka', 'Keycloak (OIDC)', 'i18next', 'Docker'],
-    media: {
-      card: '/work/hope-lounge.webp',
-      alt: 'Hope Lounge ordering page with menu categories, a language switch and drinks priced in birr.',
-      caption: 'The public guest demo.',
-    },
     diagram: {
       lanes: ['Guests & staff', 'React SPA', 'Django REST API', 'Services'],
       nodes: [
@@ -248,6 +218,7 @@ export const projects: Project[] = [
     ],
     evidence: 'Resume, project documentation and the public repository.',
     featured: true,
+    wide: true,
   },
   {
     slug: 'evaluation-dashboard',

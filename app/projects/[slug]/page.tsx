@@ -1,12 +1,12 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { projects } from '@/lib/content';
 import { TrackedLink } from '@/components/TrackedLink';
 import { SystemDiagram } from '@/components/SystemDiagram';
-import { MediaCredit } from '@/components/MediaCredit';
+import { SoonButton } from '@/components/SoonButton';
+import { WorkArt } from '@/components/WorkArt';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -30,34 +30,25 @@ export default async function ProjectPage({ params }: Params) {
   const { slug } = await params;
   const p = projects.find(p => p.slug === slug);
   if (!p) notFound();
-  const others = projects.filter(o => o.slug !== p.slug).slice(0, 4);
-  const media = p.media && (p.media.detail ?? { image: p.media.card, width: 1280, height: 800, alt: p.media.alt, caption: p.media.caption });
+  const others = projects.filter(o => o.slug !== p.slug);
   return (
     <main id="main" className="case wrap">
       <Link className="text-link back" href="/#work"><ArrowLeft size={16} aria-hidden="true" /> Selected work</Link>
-      <header className="case-head">
-        <p className="kind">{p.kind}{p.period && <span>{p.period}</span>}</p>
-        <h1>{p.name}</h1>
-        <p className="paper-dek">{p.summary}</p>
+      <header className="case-head with-art">
+        <div>
+          <p className="label">{p.kind}{p.period && <> · {p.period}</>}</p>
+          <h1>{p.name}</h1>
+          <p className="paper-dek">{p.summary}</p>
+        </div>
+        <WorkArt slug={p.slug} />
       </header>
-
-      {media && (
-        <figure className="case-media">
-          {media.video ? (
-            <video src={media.video} poster={p.media!.card} width={media.width} height={media.height} aria-label={media.alt} controls muted playsInline preload="metadata" />
-          ) : (
-            <Image src={media.image!} alt={media.alt} width={media.width} height={media.height} sizes="(min-width: 1256px) 1160px, 100vw" priority />
-          )}
-          <figcaption>{media.caption} <MediaCredit credit={p.media!.credit} /></figcaption>
-        </figure>
-      )}
 
       <div className="case-layout">
         <div className="case-main">
           <SystemDiagram project={p} />
-          {p.sections.map(s => (
+          {p.sections.map((s, i) => (
             <section key={s.heading}>
-              <h2>{s.heading}</h2>
+              <h2><span className="idx">{String(i + 1).padStart(2, '0')}</span>{s.heading}</h2>
               {s.body.map(b => <p key={b.slice(0, 24)}>{b}</p>)}
             </section>
           ))}
@@ -67,7 +58,7 @@ export default async function ProjectPage({ params }: Params) {
             <div><dt>Role</dt><dd>{p.role}</dd></div>
             <div><dt>Outcome</dt><dd>{p.outcome}</dd></div>
             <div><dt>Sources</dt><dd>{p.evidence}</dd></div>
-            <div><dt>Stack</dt><dd>{p.stack.join(', ')}</dd></div>
+            <div><dt>Stack</dt><dd><ul className="tags small">{p.stack.map(t => <li key={t}>{t}</li>)}</ul></dd></div>
           </dl>
           {p.links.length > 0 ? (
             <div className="case-links">
@@ -83,21 +74,12 @@ export default async function ProjectPage({ params }: Params) {
         </aside>
       </div>
 
-      <nav className="case-next" aria-labelledby="more-title">
-        <h2 id="more-title">More work</h2>
-        <ul className="index-list">
-          {others.map(o => (
-            <li key={o.slug}>
-              <Link href={'/projects/' + o.slug}>
-                <span className="row-name">{o.name}</span>
-                <span className="row-text">{o.summary}</span>
-                <span className="row-note">{o.kind}</span>
-                <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-            </li>
-          ))}
+      <nav className="case-next" aria-label="Other projects">
+        <p className="label">More work</p>
+        <ul>
+          <li><SoonButton className="next-row">Senescence-aware enset classification <span>Research · coming soon</span></SoonButton></li>
+          {others.map(o => <li key={o.slug}><Link href={'/projects/' + o.slug}>{o.name} <span>{o.kind}</span></Link></li>)}
         </ul>
-        <Link className="text-link more" href="/projects">All projects <ArrowRight size={16} aria-hidden="true" /></Link>
       </nav>
     </main>
   );

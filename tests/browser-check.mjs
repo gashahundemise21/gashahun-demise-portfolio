@@ -8,15 +8,16 @@ const base = 'http://localhost:3000';
 const outputDir = process.env.PORTFOLIO_QA_OUTPUT || 'test-results';
 fs.mkdirSync(outputDir, { recursive: true });
 const axe = async page => (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) }));
-// Images load as they come near the viewport, so scroll each page through once before checking
-// or screenshotting it.
-const loadAll = async page => {
+// Sections fade in as they scroll into view, so scroll each page through once before checking
+// or screenshotting it, then wait for the reveal animations to finish.
+const revealAll = async page => {
   await page.evaluate(async () => {
     // `instant`: the site scrolls smoothly, which would cut each jump short.
     for (let y = 0; y <= document.documentElement.scrollHeight; y += innerHeight / 2) { scrollTo({ top: y, behavior: 'instant' }); await new Promise(r => setTimeout(r, 60)); }
     scrollTo({ top: 0, behavior: 'instant' });
   });
-  await page.waitForFunction(() => [...document.images].every(i => i.complete));
+  await page.waitForFunction(() => [...document.querySelectorAll('[data-reveal]')].every(e => e.classList.contains('in')));
+  await page.waitForTimeout(1500);
 };
 // Unpublished study figures: content.test.mjs keeps them out of the source; this also checks the
 // rendered pages, where generated markup (e.g. SVG coordinates) could reproduce them.
@@ -39,13 +40,13 @@ try {
       assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), colorScheme, 'theme follows system on ' + route);
       const html = await page.content();
       for (const v of withheld) assert.ok(!html.includes(v), `withheld "${v}" rendered on ${route}`);
-      await loadAll(page);
-      const broken = await page.$$eval('img', imgs => imgs.filter(i => !i.naturalWidth).map(i => i.getAttribute('src')));
-      assert.deepEqual(broken, [], 'images load on ' + route);
+      await revealAll(page);
+      const broken = await page.$$eval('.stage-still, .work-art img', imgs => imgs.filter(i => i.offsetParent && !(i.complete && i.naturalWidth)).map(i => i.getAttribute('src')));
+      assert.deepEqual(broken, [], 'artwork loads on ' + route);
       assert.deepEqual(await axe(page), [], `axe ${colorScheme} ${route}`);
     }
     await page.goto(base, { waitUntil: 'networkidle' });
-    await loadAll(page);
+    await revealAll(page);
     await page.screenshot({ path: `${outputDir}/desktop-${colorScheme}.png`, fullPage: true });
     await context.close();
   }
@@ -55,17 +56,14 @@ try {
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(base, { waitUntil: 'networkidle' });
 
-  // Portrait: a circle, not stretched.
-  const portrait = await page.locator('.portrait').evaluate(e => ({ w: e.offsetWidth, h: e.offsetHeight, r: getComputedStyle(e).borderRadius }));
-  assert.equal(portrait.w, portrait.h);
-  assert.equal(portrait.r, '50%');
-
-  // The tracker clip plays only when asked, and its files are served.
-  await page.goto(base + '/projects/mot-tracker', { waitUntil: 'networkidle' });
-  const clip = await page.locator('video').evaluate(v => ({ autoplay: v.autoplay, controls: v.controls, src: v.getAttribute('src'), poster: v.getAttribute('poster') }));
-  assert.deepEqual([clip.autoplay, clip.controls], [false, true]);
-  for (const f of [clip.src, clip.poster]) assert.equal((await page.request.get(base + f)).status(), 200, f);
-  await page.goto(base, { waitUntil: 'networkidle' });
+  // Hero sculpture: the turntable loads after the still, and turns towards the pointer.
+  const yaw = () => page.evaluate(() => parseFloat(document.querySelector('.stage').style.getPropertyValue('--yaw')));
+  await page.waitForSelector('.stage.turning');
+  await page.mouse.move(20, 500);
+  await page.waitForFunction(() => parseFloat(document.querySelector('.stage').style.getPropertyValue('--yaw')) < -27);
+  await page.mouse.move(1420, 500);
+  await page.waitForFunction(() => parseFloat(document.querySelector('.stage').style.getPropertyValue('--yaw')) > -11);
+  assert.ok(await yaw() <= -9);
 
   // Day / Night switch: flips the theme, marks the pressed button, and survives a reload.
   const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
@@ -134,16 +132,23 @@ try {
       await page.waitForFunction(() => location.hash === '#experience');
       assert.equal(await page.getByRole('button', { name: 'Open navigation' }).getAttribute('aria-expanded'), 'false');
       await page.goto(base, { waitUntil: 'networkidle' });
-      await loadAll(page);
+      await revealAll(page);
       await page.screenshot({ path: outputDir + '/mobile.png', fullPage: true });
       assert.deepEqual(await axe(page), [], 'axe mobile');
     }
   }
 
-  // Reduced motion turns off smooth scrolling.
+  // Reduced motion: one still, and none of the other turntable frames are downloaded.
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 1440, height: 1000 });
+  const heroRequests = [];
+  page.on('request', r => { if (r.url().includes('/art/hero/')) heroRequests.push(r.url()); });
   await page.goto(base, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(1500);
+  assert.equal(await page.locator('.stage.turning').count(), 0, 'sculpture stays still under reduced motion');
+  // Frame 10 is the still. The other theme's still may be rechecked if this browser has cached it.
+  assert.deepEqual(heroRequests.filter(u => !u.endsWith('-10.webp')), [], 'no turntable frames under reduced motion');
+  assert.equal(await page.evaluate(() => [...document.querySelectorAll('[data-reveal]')].every(e => getComputedStyle(e).opacity === '1')), true, 'reduced motion shows every section without scrolling');
   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto');
   const missing = await page.goto(base + '/missing-page');
   assert.equal(missing.status(), 404);
@@ -157,7 +162,7 @@ try {
   fs.writeFileSync(outputDir + '/opengraph.png', await image.body());
   for (const route of ['/sitemap.xml', '/robots.txt', '/icon.svg']) assert.equal((await page.request.get(base + route)).status(), 200, route);
   assert.deepEqual(errors, []);
-  console.log('PASS: 11 routes × Day/Night (system theme) with axe WCAG A/AA; theme switch and persistence; circular portrait; project images and clip; withheld figures absent from rendered pages; internal links and anchors; legacy redirects; resume/contact; 4 widths × 3 pages without overflow; mobile menu; reduced motion; 404; skip link; OG image; sitemap; robots; no page errors.');
+  console.log('PASS: 11 routes × Day/Night (system theme) with axe WCAG A/AA; theme switch and persistence; scroll reveal (and none under reduced motion); hero turntable and project artwork; withheld figures absent from rendered pages; internal links and anchors; legacy redirects; resume/contact; 4 widths × 3 pages without overflow; mobile menu; reduced motion; 404; skip link; OG image; sitemap; robots; no page errors.');
 } finally {
   await browser.close();
 }

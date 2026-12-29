@@ -1,11 +1,15 @@
 import type { Project } from '@/lib/content';
 
-// A project's architecture as columns, built from the components named in its documentation.
-// Rendered as text so it stays readable, selectable and accessible.
-export function SystemDiagram({ project }: { project: Project }) {
+// A lane diagram of a project's architecture, built from the components named in its
+// documentation. Rendered as text so it stays readable, selectable and accessible.
+export function SystemDiagram({ project, label }: { project: Project; label?: string }) {
   const { lanes, nodes } = project.diagram;
   return (
-    <figure className="figure" aria-label={project.name + ' architecture'}>
+    <figure className="figure system" aria-label={(label ?? project.name) + ' architecture'}>
+      <div className="figure-head">
+        <span>Architecture</span>
+        <span>{project.name}</span>
+      </div>
       <ol className="lanes" style={{ '--lanes': lanes.length } as React.CSSProperties}>
         {lanes.map((lane, i) => (
           <li key={lane}>
@@ -16,7 +20,7 @@ export function SystemDiagram({ project }: { project: Project }) {
           </li>
         ))}
       </ol>
-      <figcaption>Architecture, drawn from the project&apos;s documentation or resume.</figcaption>
+      <figcaption>Drawn from the project&apos;s documentation or resume. A diagram, not a screenshot.</figcaption>
     </figure>
   );
 }
