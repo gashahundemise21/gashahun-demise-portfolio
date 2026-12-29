@@ -1,12 +1,11 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { projects } from '@/lib/content';
 import { TrackedLink } from '@/components/TrackedLink';
 import { PasswordDemo } from '@/components/PasswordDemo';
 import { SystemDiagram } from '@/components/SystemDiagram';
-import { SoonButton } from '@/components/SoonButton';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -30,7 +29,8 @@ export default async function ProjectPage({ params }: Params) {
   const { slug } = await params;
   const p = projects.find(p => p.slug === slug);
   if (!p) notFound();
-  const others = projects.filter(o => o.slug !== p.slug);
+  // The next three in the list, starting again from the top after the last one.
+  const at = projects.indexOf(p), next = [1, 2, 3].map(n => projects[(at + n) % projects.length]);
   return (
     <main id="main" className="case wrap">
       <Link className="text-link back" href="/#work"><ArrowLeft size={16} aria-hidden="true" /> Selected work</Link>
@@ -75,9 +75,9 @@ export default async function ProjectPage({ params }: Params) {
       <nav className="case-next" aria-label="Other projects">
         <p className="label">More work</p>
         <ul>
-          <li><SoonButton className="next-row">Senescence-aware enset classification <span>Research · coming soon</span></SoonButton></li>
-          {others.map(o => <li key={o.slug}><Link href={'/projects/' + o.slug}>{o.name} <span>{o.kind}</span></Link></li>)}
+          {next.map(o => <li key={o.slug}><Link href={'/projects/' + o.slug}>{o.name} <span>{o.kind}</span></Link></li>)}
         </ul>
+        <Link className="text-link more" href="/projects">All projects <ArrowRight size={15} aria-hidden="true" /></Link>
       </nav>
     </main>
   );

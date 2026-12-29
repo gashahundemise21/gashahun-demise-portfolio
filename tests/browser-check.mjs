@@ -65,9 +65,10 @@ try {
   // Clock: in the top bar after "Email me", showing the time in Addis Ababa.
   const clockAt = await page.locator('.header-time').boundingBox(), ctaAt = await page.locator('.header-cta').boundingBox();
   assert.ok(clockAt.x >= ctaAt.x + ctaAt.width, 'the clock follows Email me');
-  const minutes = t => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
-  const addis = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Addis_Ababa', hour: '2-digit', minute: '2-digit', hour12: false }).format(Date.now());
-  assert.ok((minutes(addis) - minutes(await page.locator('.header-time .clock').innerText()) + 1440) % 1440 <= 1, 'the clock shows the time in Addis Ababa');
+  const addisTime = new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Addis_Ababa', hour: 'numeric', minute: '2-digit', hour12: true });
+  const shownTime = await page.locator('.header-time .clock').innerText();
+  assert.match(shownTime, /^\d{1,2}:\d\d (AM|PM)$/);
+  assert.ok([0, 60000].some(ago => addisTime.format(Date.now() - ago) === shownTime), 'the clock shows the time in Addis Ababa');
 
   // Tool strip: moves left, keeps moving under the mouse, and a click pauses and restarts it.
   const stripMoves = async () => {
@@ -201,7 +202,7 @@ try {
 
   // Unpublished research: the study controls show a "coming soon" popover instead of opening anything.
   await page.goto(base, { waitUntil: 'networkidle' });
-  const study = page.getByRole('button', { name: /See the full study/ });
+  const study = page.getByRole('button', { name: /Paper coming soon/ });
   await study.click();
   await page.waitForFunction(() => [...document.querySelectorAll('.soon-pop.show')].some(e => e.textContent === 'It will be opened soon'));
   assert.equal(page.url(), base + '/');

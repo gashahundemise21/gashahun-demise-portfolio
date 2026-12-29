@@ -11,12 +11,12 @@ export default function Projects() {
       <header className="case-head">
         <p className="label">Projects</p>
         <h1>Research and software</h1>
-        <p className="paper-dek">One study in preparation, {projects.length} builds.</p>
+        <p className="paper-dek">One study in preparation and {projects.length} builds.</p>
       </header>
       <ul className="index-list">
         <li>
           <SoonButton className="index-row">
-            <span className="more-kind">Computer vision research · coming soon</span>
+            <span className="more-kind">Computer vision · research<small>Coming soon</small></span>
             <span className="more-name">{enset.short}</span>
             <span className="more-summary">{enset.question}</span>
             <ArrowRight size={18} aria-hidden="true" />
@@ -25,7 +25,7 @@ export default function Projects() {
         {projects.map(p => (
           <li key={p.slug}>
             <Link href={'/projects/' + p.slug}>
-              <span className="more-kind">{p.kind}{p.period && <> · {p.period}</>}{p.demo && <> · live demo</>}</span>
+              <span className="more-kind">{p.kind}{(p.period || p.demo) && <small>{p.period ?? 'Live demo'}</small>}</span>
               <span className="more-name">{p.name}</span>
               <span className="more-summary">{p.summary}</span>
               <ArrowRight size={18} aria-hidden="true" />

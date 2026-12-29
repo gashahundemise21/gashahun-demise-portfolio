@@ -119,10 +119,10 @@ export default function Home() {
         </ol>
         <div data-reveal><SkillMap groups={skills} /></div>
         <details className="toolkit" open data-reveal>
-          <summary>Full toolkit <span>{skills.reduce((n, s) => n + s.items.length, 0)} tools</span></summary>
+          <summary>Full toolkit <span>{skills.reduce((n, s) => n + s.items.length, 0)} skills</span></summary>
           <dl>
             {skills.map(s => (
-              <div key={s.group}><dt>{s.group}</dt><dd>{s.items.join(' · ')}</dd></div>
+              <div key={s.group}><dt>{s.group}</dt><dd>{s.items.join('\u00a0· ')}</dd></div>
             ))}
           </dl>
         </details>
@@ -136,7 +136,6 @@ export default function Home() {
               <div className="tl-when">
                 <span className="tl-dot" aria-hidden="true" />
                 <span className="tl-period">{job.period}</span>
-                {job.current && <span className="now">Now</span>}
               </div>
               <div className="tl-head">
                 <h3>{job.org}</h3>
@@ -175,7 +174,7 @@ export default function Home() {
               <h3>{enset.short}</h3>
               <p>{enset.question} {enset.teaser}</p>
               <p className="work-foot"><span className="chip">{enset.period}</span>
-                <SoonButton className="text-link">See the full study <ArrowRight size={15} aria-hidden="true" /></SoonButton>
+                <SoonButton className="text-link">Paper coming soon</SoonButton>
               </p>
             </div>
           </li>
@@ -217,7 +216,7 @@ export default function Home() {
             <h2 id="contact-title">Have a model to test, or a vision problem to <em>solve</em>?</h2>
             <p className="lede">Send me the problem and what success looks like.</p>
             <div className="actions">
-              <TrackedLink event="email" className="button primary" href={'mailto:' + profile.email}><Mail size={16} aria-hidden="true" />{profile.email}</TrackedLink>
+              <TrackedLink event="email" className="button primary address" href={'mailto:' + profile.email}><Mail size={16} aria-hidden="true" />{profile.email}</TrackedLink>
               <ResumeLink className="button secondary" />
             </div>
             <div className="actions social">

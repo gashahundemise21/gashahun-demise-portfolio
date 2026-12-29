@@ -125,3 +125,9 @@ Vercel analytics is active. The real dashboard was observed with 1 visitor and 2
 - `npm run lint`, `npm run typecheck`, `npm test` (10), `npm run build`: pass.
 - `npm run test:browser`: every check passes, run in parallel parts with Chromium. New checks: the clock follows "Email me" and shows the time in Addis Ababa.
 - The top bar measured at 14 widths from 320 to 1920 px: one row, nothing overlapping, no horizontal overflow.
+
+## Professional polish — 29 December 2026
+
+- `npm run lint`, `npm run typecheck`, `npm test` (10), `npm run build`: pass.
+- `npm run test:browser`: every check passes, run in parallel parts with Chromium, with zero axe WCAG A/AA violations on 11 routes in both themes. The clock check now expects AM/PM.
+- The top bar measured at 16 widths from 320 to 1920 px: one row, no horizontal overflow. Full pages reviewed at 390 and 1366 px, and the share card at 1200 × 630.

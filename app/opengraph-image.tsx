@@ -1,10 +1,13 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
+import { hero } from '@/lib/content';
 
-export const alt = 'Gashahun Demise, AI engineer and computer vision researcher';
+export const alt = 'Gashahun Demise: ' + hero.headline;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-// Social card in the site's dark theme: name, positioning and the confusion-matrix motif.
+// Social card in the site's dark theme: name, headline and the confusion-matrix motif.
 const MATRIX: (number | 'miss')[][] = [
   [1, 0.1, 0, 0.06],
   [0.08, 0.88, 0.16, 0],
@@ -12,19 +15,19 @@ const MATRIX: (number | 'miss')[][] = [
   [0.05, 0, 0.12, 0.8],
 ];
 
-export default function Image() {
+const font = (file: string) => readFile(join(process.cwd(), 'assets/fonts', file));
+
+export default async function Image() {
+  const [display, mono, sans] = await Promise.all(['space-grotesk-latin-700-normal.woff', 'jetbrains-mono-latin-500-normal.woff', 'inter-latin-400-normal.woff'].map(font));
   return new ImageResponse(
     <div style={{ background: '#0d0f12', color: '#f1f4f6', width: '100%', height: '100%', display: 'flex', padding: 80, justifyContent: 'space-between', alignItems: 'center' }}>
-      <div style={{ display: 'flex', flexDirection: 'column', width: 680 }}>
-        <div style={{ display: 'flex', alignItems: 'center', fontSize: 22, letterSpacing: 4, color: '#3dd6b0', marginBottom: 34 }}>
-          <div style={{ width: 14, height: 14, background: '#3dd6b0', marginRight: 16 }} />
-          AI ENGINEERING · COMPUTER VISION
+      <div style={{ display: 'flex', flexDirection: 'column', width: 690 }}>
+        <div style={{ fontFamily: 'Space Grotesk', fontSize: 108, lineHeight: 0.95, letterSpacing: -5 }}>Gashahun Demise</div>
+        <div style={{ display: 'flex', flexDirection: 'column', fontFamily: 'JetBrains Mono', fontSize: 22, lineHeight: 1.6, color: '#3dd6b0', marginTop: 36 }}>
+          {[hero.headline.split(' | ').slice(0, 2), hero.headline.split(' | ').slice(2)].map(line => <div key={line[0]}>{line.join(' | ')}</div>)}
         </div>
-        <div style={{ fontSize: 96, lineHeight: 1, letterSpacing: -4, fontWeight: 700 }}>Gashahun Demise</div>
-        <div style={{ fontSize: 34, color: '#b4bec8', marginTop: 34, lineHeight: 1.35 }}>
-          Computer vision models, the evaluations that prove them, and the software that ships them.
-        </div>
-        <div style={{ fontSize: 20, color: '#8d99a5', marginTop: 46, letterSpacing: 2 }}>ADDIS ABABA · GASHAHUNDEMISE.VERCEL.APP</div>
+        <div style={{ fontFamily: 'Inter', fontSize: 28, color: '#b4bec8', marginTop: 28, lineHeight: 1.4 }}>{hero.statement.join(' ')}</div>
+        <div style={{ fontFamily: 'JetBrains Mono', fontSize: 20, color: '#8d99a5', marginTop: 40 }}>gashahundemise.vercel.app</div>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12, padding: 28, border: '2px solid #3dd6b0', borderRadius: 8 }}>
         {MATRIX.map((row, r) => (
@@ -39,6 +42,6 @@ export default function Image() {
         ))}
       </div>
     </div>,
-    size,
+    { ...size, fonts: [{ name: 'Space Grotesk', data: display, weight: 700 }, { name: 'JetBrains Mono', data: mono, weight: 500 }, { name: 'Inter', data: sans, weight: 400 }] },
   );
 }

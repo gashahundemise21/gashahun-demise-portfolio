@@ -22,7 +22,7 @@ export const hero = {
   headline: 'Researcher @ EAII | AI/ML | RL & Frontier AI Evaluation | Full-stack Developer',
   // Rendered with the middle phrase highlighted.
   statement: ['Computer vision models, the', 'evaluations', 'that prove them, and the software that ships them.'] as const,
-  sub: 'Researcher at the Ethiopian Artificial Intelligence Institute. On contract, I build RL environments and graders for frontier-model training.',
+  sub: 'Researcher at the Ethiopian Artificial Intelligence Institute (EAII). On contract, I build RL environments and graders for frontier-model training.',
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -53,19 +53,19 @@ export const capabilities = [
   },
   {
     title: 'Data quality',
-    text: 'Labelling rules, annotation QA, leak-free splits and duplicate audits before any model is trained.',
+    text: 'Labeling rules, annotation QA, leak-free splits and duplicate audits before any model is trained.',
     tags: ['YOLO · COCO · VOC', 'Stratified k-fold', 'Perceptual hashing', 'Pandas'],
   },
   {
     title: 'Product engineering',
-    text: 'React front ends on Django and FastAPI back ends, containerised and tested in CI.',
+    text: 'React front ends on Django and FastAPI back ends, containerized and tested in CI.',
     tags: ['React', 'Next.js', 'Django REST', 'FastAPI', 'PostgreSQL', 'Docker'],
   },
 ];
 
 export const process = [
   { step: 'Define', text: 'Agree what “working” means: the metric, the failure cases, the data it has to handle.' },
-  { step: 'Data', text: 'Labelling rules, QA and leak-free splits before the first training run.' },
+  { step: 'Data', text: 'Labeling rules, QA and leak-free splits before the first training run.' },
   { step: 'Build', text: 'Models and apps with tests, reproducible containers and written experiment records.' },
   { step: 'Prove', text: 'Per-class metrics, error analysis and negative controls. Then ship it.' },
 ];
@@ -82,7 +82,7 @@ export const enset = {
   role: 'Corresponding author',
   period: '2025 – present',
   question: 'Is that yellow leaf sick, or just old?',
-  teaser: 'A lightweight model that tells bacterial wilt from natural leaf ageing in enset, a staple crop in Ethiopia.',
+  teaser: 'A lightweight model that tells bacterial wilt from natural leaf aging in enset, a staple crop in Ethiopia.',
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -120,7 +120,7 @@ export const projects: Project[] = [
     summary: 'Follows people and vehicles through video at 53 FPS on a laptop, level with BoT-SORT on MOT17.',
     stack: ['Python', 'YOLO11', 'NumPy', 'SciPy', 'OpenCV', 'TrackEval', 'PyTest', 'GitHub Actions'],
     diagram: {
-      lanes: ['Detect', 'Track', 'Analyse'],
+      lanes: ['Detect', 'Track', 'Analyze'],
       nodes: [
         ['Video or webcam', 'YOLO11 boxes'],
         ['Kalman filter', 'Camera-motion compensation', 'Hungarian matching', 'Second match for weak boxes'],
@@ -285,8 +285,8 @@ export const projects: Project[] = [
       nodes: [['Next.js app', 'API key clients'], ['JWT / API key', 'Org resolution', 'Role checks'], ['PostgreSQL (org-scoped rows)', 'Redis']],
     },
     sections: [
-      { heading: 'Problem', body: ['Every request must reach the right organisation, and only that one.'] },
-      { heading: 'Build', body: ['FastAPI on async SQLAlchemy and PostgreSQL. Each request resolves its organisation, then checks membership and role.'] },
+      { heading: 'Problem', body: ['Every request must reach the right organization, and only that one.'] },
+      { heading: 'Build', body: ['FastAPI on async SQLAlchemy and PostgreSQL. Each request resolves its organization, then checks membership and role.'] },
       { heading: 'Results', body: ['API tests, cross-tenant tests and CI included. No production use is claimed.'] },
     ],
     outcome: 'Public reference build.',
@@ -330,7 +330,7 @@ export const projects: Project[] = [
     sections: [
       { heading: 'Problem', body: ['Large datasets hide inconsistencies, and repeated processing steps eat time.'] },
       { heading: 'Build', body: ['Python automation with Pandas and NumPy that validates datasets, flags inconsistencies and streamlines repetitive processing.'] },
-      { heading: 'Results', body: ['Benchmarking scripts compare performance across configurations, so optimisation choices rest on data.'] },
+      { heading: 'Results', body: ['Benchmarking scripts compare performance across configurations, so optimization choices rest on data.'] },
     ],
     outcome: 'The code is not public.',
     links: [],
@@ -370,7 +370,7 @@ export const experience = [
     org: 'Tensium',
     role: 'AI/ML Engineer, RL Environments',
     mode: 'Remote · Contract',
-    period: '2026 – now',
+    period: '2026 – present',
     current: true,
     summary: 'Long-horizon coding RL environments for training and evaluating frontier models, with deterministic graders and negative controls that block reward hacking.',
     tools: ['Python', 'Docker', 'RL environments', 'Graders'],
@@ -379,9 +379,9 @@ export const experience = [
     org: 'Ethiopian AI Institute',
     role: 'Computer Vision Researcher',
     mode: 'Addis Ababa',
-    period: 'Jul 2025 – now',
+    period: 'Jul 2025 – present',
     current: true,
-    summary: 'Vision models for plant disease and crop and animal growth, plus the labelling rules, annotation QA and dataset checks behind them.',
+    summary: 'Vision models for plant disease and crop and animal growth, plus the labeling rules, annotation QA and dataset checks behind them.',
     tools: ['TensorFlow', 'OpenCV', 'YOLO · COCO · VOC', 'Annotation QA'],
   },
   {
@@ -420,7 +420,7 @@ export const availability = [
 
 export const skills: { group: string; items: string[] }[] = [
   { group: 'Languages', items: ['Python', 'C / C++', 'SQL', 'JavaScript', 'TypeScript'] },
-  { group: 'Machine learning', items: ['TensorFlow', 'Keras', 'PyTorch', 'scikit-learn', 'Transfer learning', 'Fine-tuning', 'Bayesian tuning', 'Regularisation'] },
+  { group: 'Machine learning', items: ['TensorFlow', 'Keras', 'PyTorch', 'scikit-learn', 'Transfer learning', 'Fine-tuning', 'Bayesian tuning', 'Regularization'] },
   { group: 'Computer vision', items: ['OpenCV', 'Classification', 'Detection', 'Segmentation', 'Object tracking', 'Anomaly detection', 'Grad-CAM', 'TensorFlow Lite', 'ONNX Runtime', 'Quantization'] },
   { group: 'AI evaluation & data', items: ['RL environments', 'Deterministic graders', 'Benchmarks & rubrics', 'Adversarial evaluation', 'Leakage audits', 'Stratified k-fold', 'Perceptual hashing', 'Annotation QA', 'NumPy · Pandas'] },
   { group: 'Apps & APIs', items: ['React', 'Next.js', 'Vite', 'Tailwind CSS', 'Django', 'Django REST Framework', 'FastAPI', 'Node.js · Express', 'REST APIs'] },

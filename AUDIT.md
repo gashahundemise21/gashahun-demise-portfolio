@@ -108,3 +108,14 @@ Requested by the owner: a slow colour animation on the name, and the headline "R
 ## Clock in the top bar — 29 December 2026
 
 Requested by the owner: remove the line "AI engineer · Computer vision researcher — Addis Ababa, time" above the name, and show the time in the top bar after "Email me". On phones, where that button is not in the bar, the time is under the name. The links fold into the menu below 1131 px, because the full row does not fit there.
+
+## Professional polish — 29 December 2026
+
+Requested by the owner: AM/PM on the clock, a rating of how professional the site looks, and improvements. Presentation only; no facts, figures or skills were added or removed.
+
+- **Clock.** 12-hour time with AM/PM in the top bar and the footer.
+- **Reading size.** No text on the page is smaller than 12 px (labels were 10 to 11 px).
+- **Consistency.** "present" for every current role and project, without a second "Now" badge; American spelling throughout; "EAII" is explained in the introduction; the toolkit counts "skills", because it also lists methods.
+- **Honest labels.** The enset card says "Paper coming soon" instead of "See the full study".
+- **Pages.** Dates have their own line in the project list; case pages show three more projects and a link to all; short pages keep the footer at the bottom; the email address is in small letters.
+- **Share card.** The image shown when the link is shared uses the owner's headline and the site's own fonts (SIL Open Font License, in `assets/fonts`).
