@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { profile } from '@/lib/content';
+import { LocalTime } from '@/components/LocalTime';
 import { ScrollProgress } from '@/components/ScrollProgress';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { useActiveSection } from '@/lib/useActiveSection';
@@ -56,6 +57,7 @@ export function Header() {
         </nav>
         <ThemeToggle />
         <a className="button ghost header-cta" href={'mailto:' + profile.email}>Email me</a>
+        <span className="header-time" title="Time in Addis Ababa"><span className="sr-only">Time in Addis Ababa: </span><LocalTime /></span>
       </div>
     </header>
   );

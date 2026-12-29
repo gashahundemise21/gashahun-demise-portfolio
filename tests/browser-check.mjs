@@ -62,6 +62,13 @@ try {
   await page.waitForTimeout(300);
   assert.notEqual(await colours(), colourBefore, 'the colours of the name move');
 
+  // Clock: in the top bar after "Email me", showing the time in Addis Ababa.
+  const clockAt = await page.locator('.header-time').boundingBox(), ctaAt = await page.locator('.header-cta').boundingBox();
+  assert.ok(clockAt.x >= ctaAt.x + ctaAt.width, 'the clock follows Email me');
+  const minutes = t => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
+  const addis = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Addis_Ababa', hour: '2-digit', minute: '2-digit', hour12: false }).format(Date.now());
+  assert.ok((minutes(addis) - minutes(await page.locator('.header-time .clock').innerText()) + 1440) % 1440 <= 1, 'the clock shows the time in Addis Ababa');
+
   // Tool strip: moves left, keeps moving under the mouse, and a click pauses and restarts it.
   const stripMoves = async () => {
     const left = () => page.evaluate(() => document.querySelector('.strip-track').getBoundingClientRect().left);
@@ -249,7 +256,7 @@ try {
   fs.writeFileSync(outputDir + '/opengraph.png', await image.body());
   for (const route of ['/sitemap.xml', '/robots.txt', '/icon.svg']) assert.equal((await page.request.get(base + route)).status(), 200, route);
   assert.deepEqual(errors, []);
-  console.log('PASS: 11 routes × Day/Night (system theme) with axe WCAG A/AA; theme switch and persistence; name colours and headline; tool strip and names on hover; logos; skill map tour; section markers; password generator demo; scroll reveal (and none under reduced motion); withheld figures absent from rendered pages; internal links and anchors; legacy redirects; resume/contact; 4 widths × 3 pages without overflow; mobile menu; reduced motion; 404; skip link; OG image; sitemap; robots; no page errors.');
+  console.log('PASS: 11 routes × Day/Night (system theme) with axe WCAG A/AA; theme switch and persistence; name colours and headline; clock in the top bar; tool strip and names on hover; logos; skill map tour; section markers; password generator demo; scroll reveal (and none under reduced motion); withheld figures absent from rendered pages; internal links and anchors; legacy redirects; resume/contact; 4 widths × 3 pages without overflow; mobile menu; reduced motion; 404; skip link; OG image; sitemap; robots; no page errors.');
 } finally {
   await browser.close();
 }

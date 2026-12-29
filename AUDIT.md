@@ -104,3 +104,7 @@ Requested by the owner: show a tool's name when the mouse is over its logo in th
 ## Name colours and headline — 29 December 2026
 
 Requested by the owner: a slow colour animation on the name, and the headline "Researcher @ EAII | AI/ML | RL & Frontier AI Evaluation | Full-stack Developer" after it. The wording is the owner's own. The colours are the site's existing ones. The space above the hero is smaller, so the logo strip still fits on a 1366 × 900 screen.
+
+## Clock in the top bar — 29 December 2026
+
+Requested by the owner: remove the line "AI engineer · Computer vision researcher — Addis Ababa, time" above the name, and show the time in the top bar after "Email me". On phones, where that button is not in the bar, the time is under the name. The links fold into the menu below 1131 px, because the full row does not fit there.

@@ -13,7 +13,6 @@ import { TrackedLink } from '@/components/TrackedLink';
 import { HeroField } from '@/components/HeroField';
 import { WorkArt } from '@/components/WorkArt';
 import { CountUp } from '@/components/CountUp';
-import { LocalTime } from '@/components/LocalTime';
 import { siteUrl } from '@/lib/site';
 
 export const metadata = { alternates: { canonical: '/' } };
@@ -60,10 +59,6 @@ export default function Home() {
         <HeroField />
         <div className="wrap hero-inner">
           <div className="hero-copy">
-            <p className="hero-meta">
-              <span className="meta-item"><span className="live" aria-hidden="true" />{hero.eyebrow}</span>
-              <span className="meta-item"><span className="sep" aria-hidden="true" />Addis Ababa <LocalTime /></span>
-            </p>
             <h1 id="hero-title"><span className="name-color">{profile.name}</span></h1>
             <p className="headline">{hero.headline.split(' | ').map((part, i, all) => <Fragment key={part}><span>{part}{i < all.length - 1 && <i> |</i>}</span>{' '}</Fragment>)}</p>
             <p className="statement">{hero.statement[0]} <em>{hero.statement[1]}</em> {hero.statement[2]}</p>

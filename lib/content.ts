@@ -18,7 +18,6 @@ export const profile = {
 };
 
 export const hero = {
-  eyebrow: 'AI engineer · Computer vision researcher',
   // The owner's own headline, shown under the name. Lines break only between the parts.
   headline: 'Researcher @ EAII | AI/ML | RL & Frontier AI Evaluation | Full-stack Developer',
   // Rendered with the middle phrase highlighted.
