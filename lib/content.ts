@@ -17,7 +17,7 @@ export const profile = {
   resume: null as string | null,
   // Set to a path under public/ (for example '/portrait.jpg') to show a portrait on the input pane
   // of the hero sculpture. While null, the pane shows the leaf from the Blender render.
-  photo: null as string | null,
+  photo: '/portrait.jpg' as string | null,
 };
 
 export const hero = {

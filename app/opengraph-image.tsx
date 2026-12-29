@@ -6,8 +6,8 @@ export const alt = 'Gashahun Demise, AI engineer and computer vision researcher'
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-// Social card in the site's dark theme: name, positioning and the hero sculpture (a PNG copy of
-// its middle frame, because the image renderer does not read WebP).
+// Social card in the site's dark theme: name, positioning and the hero sculpture with the
+// portrait (a PNG built by blender/og_card.py, because the image renderer does not read WebP).
 export default async function Image() {
   const hero = await readFile(join(process.cwd(), 'assets/og-hero.png'), 'base64');
   return new ImageResponse(

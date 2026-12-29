@@ -19,4 +19,6 @@ Blender runs as a Python package, so no desktop install is needed (Python 3.13):
 
 A full render takes about 30 minutes on a 4-core CPU. For a quick look, add `--size 500 --samples 10`, and `--frames 10` (hero) or `--only mot-tracker` (projects).
 
-The social card uses a PNG copy of the middle night frame, `assets/og-hero.png`.
+The social card uses `assets/og-hero.png`: the middle night frame with the portrait on its pane. Rebuild it when either changes:
+
+    .venv/bin/python blender/og_card.py out/hero/night-10.png public/portrait.jpg

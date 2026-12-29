@@ -88,5 +88,5 @@ Requested by the owner: a more professional portfolio with Blender artwork and t
 
 - **Hero.** A sculpture rendered in Blender (`blender/hero.py`) shows an image, the feature maps read from it and a confusion matrix with one miss. It is a conceptual illustration, not the enset model, its data or its results. The "Currently" panel is now a bar under it, with the same wording. The moving viewfinder in the dot field was removed.
 - **Work cards and case studies.** One Blender scene per project (`blender/work.py`) replaces the flat drawings, and also heads each case study. These are illustrations, not screenshots or data.
-- **Portrait.** `profile.photo` places a photo on the hero's input pane. This replaces the earlier decision not to use a profile photo.
+- **Portrait.** The owner supplied the photo in chat (400 × 400) and asked for it on the site, which replaces the earlier decision not to use a profile photo. It is cropped to 4:5 and otherwise unchanged. It appears in the hero, the social card and the structured data.
 - **Unchanged rules.** No GPA, phone number, PhD or study results; the resume stays on request.
