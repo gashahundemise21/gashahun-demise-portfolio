@@ -54,6 +54,21 @@ try {
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(base, { waitUntil: 'networkidle' });
 
+  // Tool strip: moves left, keeps moving under the mouse, and a click pauses and restarts it.
+  const stripMoves = async () => {
+    const left = () => page.evaluate(() => document.querySelector('.strip-track').getBoundingClientRect().left);
+    const before = await left();
+    await page.waitForTimeout(400);
+    return before - await left();
+  };
+  assert.ok(await stripMoves() > 10, 'tool strip moves');
+  await page.locator('.strip').hover();
+  assert.ok(await stripMoves() > 10, 'tool strip keeps moving under the mouse');
+  await page.locator('.strip').click();
+  assert.equal(await stripMoves(), 0, 'a click pauses the tool strip');
+  await page.locator('.strip').click();
+  assert.ok(await stripMoves() > 10, 'a second click restarts it');
+
   // Day / Night switch: flips the theme, marks the pressed button, and survives a reload.
   const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
   for (const [label, value] of [['Day', 'light'], ['Night', 'dark'], ['Day', 'light']]) {

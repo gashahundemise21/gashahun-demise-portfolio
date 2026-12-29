@@ -4,6 +4,7 @@ import { Github, Linkedin } from '@/components/BrandIcons';
 import { availability, capabilities, education, enset, experience, hero, process, profile, projects, signal, skills, toolStrip } from '@/lib/content';
 import { SoonButton } from '@/components/SoonButton';
 import { ResumeLink } from '@/components/ResumeLink';
+import { ToolStrip } from '@/components/ToolStrip';
 import { TrackedLink } from '@/components/TrackedLink';
 import { HeroField } from '@/components/HeroField';
 import { WorkArt } from '@/components/WorkArt';
@@ -80,13 +81,7 @@ export default function Home() {
             <p className="now-status"><span className="live" aria-hidden="true" />Open to ML, vision and AI-evaluation roles</p>
           </aside>
         </div>
-        <div className="strip" aria-hidden="true">
-          <div className="strip-track">
-            {[0, 1].map(copy => (
-              <ul key={copy}>{toolStrip.map(t => <li key={t}>{t}</li>)}</ul>
-            ))}
-          </div>
-        </div>
+        <ToolStrip items={toolStrip} />
       </section>
 
       <section id="signal" className="section wrap" aria-labelledby="signal-title">

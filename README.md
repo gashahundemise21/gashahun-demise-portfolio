@@ -36,6 +36,7 @@ Official guide: https://vercel.com/docs/analytics/quickstart
 - `app/globals.css`: Day and Night design tokens (Night shares its teal and coral with the GitHub profile artwork), responsive and reduced-motion styles. Space Grotesk (headings), Inter (body) and JetBrains Mono (labels), all OFL, are self-hosted through `next/font`.
 - `lib/theme.ts`, `components/ThemeToggle.tsx`: Day / Night switch. Without a stored choice the site follows the system theme; a small script in `<head>` sets `data-theme` before first paint, so there is no flash.
 - `components/HeroField.tsx`, `components/WorkArt.tsx`: decorative illustrations, not data. HeroField is a canvas dot field with a moving viewfinder; it pauses off-screen and draws one still frame under reduced motion. WorkArt draws one small SVG scene per project.
+- `components/ToolStrip.tsx`: the moving strip of tools under the hero. A click pauses it, and it stays still under reduced motion.
 - `components/Effects.tsx`, `components/CountUp.tsx`: scroll reveals (`data-reveal`), the pointer spotlight on cards, and the track-record count-up. Reveals only hide content when the `<head>` script has added the `js` class, and everything shows at once under reduced motion.
 - `components/LocalTime.tsx`, `components/ScrollProgress.tsx`: Addis Ababa clock and the reading-progress bar.
 - `next.config.ts`: security headers and redirects from the old `/skills`, `/experience`, `/education` and `/projects/enset` URLs.

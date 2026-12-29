@@ -83,3 +83,8 @@ Vercel analytics is active. The real dashboard was observed with 1 visitor and 2
 - `npm run test:metadata`: pass. Local desktop observation: CLS 0, LCP 80 ms.
 - Screenshots reviewed in Day and Night at 1440 px and 390 px. On narrow screens the hero viewfinder is not drawn, so it never sits on the headline.
 - After deploy, a scan of the live HTML found `97.5`, `1.37` and `510` inside unrounded SVG coordinates in the card illustrations (not the study figures). Coordinates are now rounded to one decimal, and `test:browser` checks every rendered route for the withheld strings, not just the source.
+
+## Tool strip motion — 29 December 2026
+
+- Requested by the owner: the frameworks and libraries should move horizontally. The strip already scrolled at 59 px/s but stopped under the mouse. It now moves at 102 px/s, keeps moving under the mouse, and pauses on a click. Nothing else changed.
+- `npm run lint`, `npm run typecheck`, `npm test` (3), `npm run build`: pass. `npm run test:browser`: every check passes, run in parallel parts with Chromium, with new checks for the strip. `npm run test:metadata`: pass; CLS 0, LCP 164 ms.
