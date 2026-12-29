@@ -6,6 +6,7 @@ import { SoonButton } from '@/components/SoonButton';
 import { ResumeLink } from '@/components/ResumeLink';
 import { TrackedLink } from '@/components/TrackedLink';
 import { HeroField } from '@/components/HeroField';
+import { HeroStage } from '@/components/HeroStage';
 import { WorkArt } from '@/components/WorkArt';
 import { CountUp } from '@/components/CountUp';
 import { LocalTime } from '@/components/LocalTime';
@@ -18,6 +19,7 @@ const personSchema = {
   '@type': 'Person',
   name: profile.name,
   url: siteUrl,
+  ...(profile.photo && { image: siteUrl + profile.photo }),
   email: 'mailto:' + profile.email,
   jobTitle: 'Computer Vision Researcher',
   worksFor: { '@type': 'Organization', name: 'Ethiopian Artificial Intelligence Institute' },
@@ -56,7 +58,7 @@ export default function Home() {
           <div className="hero-copy">
             <p className="hero-meta">
               <span className="meta-item"><span className="live" aria-hidden="true" />{hero.eyebrow}</span>
-              <span className="meta-item"><span className="sep" aria-hidden="true" />Addis Ababa <LocalTime /></span>
+              <span className="meta-item">Addis Ababa <LocalTime /></span>
             </p>
             <h1 id="hero-title">{profile.name}</h1>
             <p className="statement">{hero.statement[0]} <em>{hero.statement[1]}</em> {hero.statement[2]}</p>
@@ -66,7 +68,8 @@ export default function Home() {
               <a className="button secondary" href="#work">See the work <ArrowRight size={16} aria-hidden="true" /></a>
             </div>
           </div>
-          <aside className="now-card" aria-label="Currently">
+          <HeroStage photo={profile.photo} name={profile.name} />
+          <aside className="now-bar" aria-label="Currently">
             <p className="label">Currently</p>
             <ul>
               {now.map(j => (

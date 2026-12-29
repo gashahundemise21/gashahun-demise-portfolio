@@ -81,3 +81,12 @@ Requested by the owner: remove the GPA, update the projects from the current Git
 - **Skills.** PyTorch, ONNX Runtime, object tracking, anomaly detection and Vitest added, each used in a repository above or in TaskFlow.
 - **Not added.** `javascript-amazon-project` (its first commit is "Add the starting files", so it appears to build on starter code) and `amb_cafe_project` (no description).
 - **Unchanged rules.** The enset study still shows only its title, question and teaser, and the resume stays on request.
+
+## 3D artwork — 29 December 2026
+
+Requested by the owner: a more professional portfolio with Blender artwork and the owner's LinkedIn photo. Presentation only; no facts, figures or claims were added.
+
+- **Hero.** A sculpture rendered in Blender (`blender/hero.py`) shows an image, the feature maps read from it and a confusion matrix with one miss. It is a conceptual illustration, not the enset model, its data or its results. The "Currently" panel is now a bar under it, with the same wording. The moving viewfinder in the dot field was removed.
+- **Work cards and case studies.** One Blender scene per project (`blender/work.py`) replaces the flat drawings, and also heads each case study. These are illustrations, not screenshots or data.
+- **Portrait.** `profile.photo` places a photo on the hero's input pane. This replaces the earlier decision not to use a profile photo.
+- **Unchanged rules.** No GPA, phone number, PhD or study results; the resume stays on request.

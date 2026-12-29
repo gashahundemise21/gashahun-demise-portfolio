@@ -41,6 +41,8 @@ try {
       const html = await page.content();
       for (const v of withheld) assert.ok(!html.includes(v), `withheld "${v}" rendered on ${route}`);
       await revealAll(page);
+      const broken = await page.$$eval('.stage-still, .work-art img', imgs => imgs.filter(i => i.offsetParent && !(i.complete && i.naturalWidth)).map(i => i.getAttribute('src')));
+      assert.deepEqual(broken, [], 'artwork loads on ' + route);
       assert.deepEqual(await axe(page), [], `axe ${colorScheme} ${route}`);
     }
     await page.goto(base, { waitUntil: 'networkidle' });
@@ -53,6 +55,15 @@ try {
   const page = await context.newPage();
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(base, { waitUntil: 'networkidle' });
+
+  // Hero sculpture: the turntable loads after the still, and turns towards the pointer.
+  const yaw = () => page.evaluate(() => parseFloat(document.querySelector('.stage').style.getPropertyValue('--yaw')));
+  await page.waitForSelector('.stage.turning');
+  await page.mouse.move(20, 500);
+  await page.waitForFunction(() => parseFloat(document.querySelector('.stage').style.getPropertyValue('--yaw')) < -27);
+  await page.mouse.move(1420, 500);
+  await page.waitForFunction(() => parseFloat(document.querySelector('.stage').style.getPropertyValue('--yaw')) > -11);
+  assert.ok(await yaw() <= -9);
 
   // Day / Night switch: flips the theme, marks the pressed button, and survives a reload.
   const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
@@ -127,8 +138,15 @@ try {
     }
   }
 
+  // Reduced motion: one still, and none of the other turntable frames are downloaded.
   await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  const heroRequests = [];
+  page.on('request', r => { if (r.url().includes('/art/hero/')) heroRequests.push(r.url()); });
   await page.goto(base, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(1500);
+  assert.equal(await page.locator('.stage.turning').count(), 0, 'sculpture stays still under reduced motion');
+  assert.ok(new Set(heroRequests).size <= 1, 'only the still is requested');
   assert.equal(await page.evaluate(() => [...document.querySelectorAll('[data-reveal]')].every(e => getComputedStyle(e).opacity === '1')), true, 'reduced motion shows every section without scrolling');
   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto');
   const missing = await page.goto(base + '/missing-page');
@@ -143,7 +161,7 @@ try {
   fs.writeFileSync(outputDir + '/opengraph.png', await image.body());
   for (const route of ['/sitemap.xml', '/robots.txt', '/icon.svg']) assert.equal((await page.request.get(base + route)).status(), 200, route);
   assert.deepEqual(errors, []);
-  console.log('PASS: 11 routes × Day/Night (system theme) with axe WCAG A/AA; theme switch and persistence; scroll reveal (and none under reduced motion); withheld figures absent from rendered pages; internal links and anchors; legacy redirects; resume/contact; 4 widths × 3 pages without overflow; mobile menu; reduced motion; 404; skip link; OG image; sitemap; robots; no page errors.');
+  console.log('PASS: 11 routes × Day/Night (system theme) with axe WCAG A/AA; theme switch and persistence; scroll reveal (and none under reduced motion); hero turntable and project artwork; withheld figures absent from rendered pages; internal links and anchors; legacy redirects; resume/contact; 4 widths × 3 pages without overflow; mobile menu; reduced motion; 404; skip link; OG image; sitemap; robots; no page errors.');
 } finally {
   await browser.close();
 }
