@@ -62,9 +62,6 @@ export const capabilities = [
   },
 ];
 
-// The scrolling tool strip under the hero: a short pick from `skills`.
-export const toolStrip = ['Python', 'TensorFlow', 'Keras', 'PyTorch', 'OpenCV', 'TensorFlow Lite', 'ONNX Runtime', 'scikit-learn', 'Grad-CAM', 'RL environments', 'Deterministic graders', 'Docker', 'FastAPI', 'Django REST', 'React', 'Next.js', 'TypeScript', 'PostgreSQL', 'PyTest', 'CI/CD'];
-
 export const process = [
   { step: 'Define', text: 'Agree what “working” means: the metric, the failure cases, the data it has to handle.' },
   { step: 'Data', text: 'Labelling rules, QA and leak-free splits before the first training run.' },

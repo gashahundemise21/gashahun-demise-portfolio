@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Database, Gauge, Layers, Mail, ScanEye } from 'lucide-react';
 import { Github, Linkedin } from '@/components/BrandIcons';
-import { availability, capabilities, education, enset, experience, hero, process, profile, projects, signal, skills, toolStrip } from '@/lib/content';
+import { availability, capabilities, education, enset, experience, hero, process, profile, projects, signal, skills } from '@/lib/content';
+import { allLogos } from '@/lib/logos';
 import { SectionRail } from '@/components/SectionRail';
 import { SkillMap } from '@/components/SkillMap';
 import { SoonButton } from '@/components/SoonButton';
@@ -84,7 +85,7 @@ export default function Home() {
             <p className="now-status"><span className="live" aria-hidden="true" />Open to ML, vision and AI-evaluation roles</p>
           </aside>
         </div>
-        <ToolStrip items={toolStrip} />
+        <ToolStrip logos={allLogos} />
       </section>
 
       <section id="signal" className="section wrap" aria-labelledby="signal-title">
@@ -120,7 +121,7 @@ export default function Home() {
           })}
         </ol>
         <div data-reveal><SkillMap groups={skills} /></div>
-        <details className="toolkit" data-reveal>
+        <details className="toolkit" open data-reveal>
           <summary>Full toolkit <span>{skills.reduce((n, s) => n + s.items.length, 0)} tools</span></summary>
           <dl>
             {skills.map(s => (

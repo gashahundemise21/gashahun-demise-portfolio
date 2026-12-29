@@ -26,3 +26,13 @@ test('a configured resume must exist and be a PDF', () => {
   const pdf = fs.readFileSync('public' + m[2]);
   assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
 });
+
+test('every logo belongs to a listed skill and has its files', () => {
+  const logos = fs.readFileSync('lib/logos.ts', 'utf8');
+  const table = logos.slice(logos.indexOf('const LOGOS'), logos.indexOf('// Near-black'));
+  const skills = content.slice(content.indexOf('export const skills'));
+  for (const [, quoted, bare] of table.matchAll(/(?:'([^']+)'|(\w+)): \[/g)) assert.ok(skills.includes(`'${quoted ?? bare}'`), quoted ?? bare);
+  const files = [...table.matchAll(/'([a-z]+\.(?:svg|webp))'/g)].map(m => m[1]);
+  const night = [...logos.slice(logos.indexOf('const NIGHT')).matchAll(/'([a-z]+)\.svg'/g)].map(m => m[1] + '-night.svg');
+  assert.deepEqual(fs.readdirSync('public/logos').filter(f => f !== 'LICENSE.txt').sort(), [...files, ...night].sort());
+});

@@ -101,3 +101,9 @@ Vercel analytics is active. The real dashboard was observed with 1 visitor and 2
 - `npm run lint`, `npm run typecheck`, `npm test` (9), `npm run build`: pass. New unit tests cover every length from 4 to 64, chosen types only, look-alikes, repeats, even random numbers, rejected biased values, no use of `Math.random` for a password, and the strength rules.
 - `npm run test:browser`: every check passes, run in parallel parts with Chromium, with zero axe WCAG A/AA violations on 11 routes in both themes. New checks: generate, copy, change length and types, clear, and no request or storage while the demo is used.
 - Screenshots reviewed in Night at 390 and 1366 px and in Day at 360 and 1366 px.
+
+## Tool logos — 29 December 2026
+
+- `npm run lint`, `npm run typecheck`, `npm test` (10), `npm run build`: pass. A new test checks that every skill named in `lib/logos.ts` exists and that every logo file is present and used.
+- `npm run test:browser`: every check passes, run in parallel parts with Chromium, with zero axe WCAG A/AA violations on 11 routes in both themes. New checks: every logo in the strip loads, Day and Night show the right files, and the toolkit lists every name.
+- Screenshots reviewed in Night at 390 and 1366 px and in Day at 1366 px.

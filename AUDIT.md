@@ -92,3 +92,7 @@ Requested by the owner: take some references from a portfolio they chose (https:
 ## Password generator demo — 29 December 2026
 
 Requested by the owner. A working demo on the Secure Password Generator page, written from the public repository `secure-password-generator-app`: same character sets, look-alike list, length range (4–64) and strength rules, and the same use of the Web Crypto API with rejection sampling and a Fisher–Yates shuffle. The page's outcome changed from "No hosted demo" to "with a live demo on this page". The session list shows the last 5 passwords; the repository's app shows 10.
+
+## Tool logos — 29 December 2026
+
+Requested by the owner: logos in place of the framework names, with the names in the toolkit. The moving strip and the skill map now show logos; the "Full toolkit" is open by default and lists every name. No skill was added or removed. Methods (for example transfer learning), SQL, REST APIs and CI/CD have no single logo and keep their names in the map, as do TensorFlow Lite (its logo is not in the sets used) and Django REST Framework (its logo cannot be read when small). Logos: Devicon (MIT), the same set as the owner's GitHub profile, and Simple Icons (CC0) for ONNX.
