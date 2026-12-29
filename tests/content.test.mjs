@@ -27,11 +27,16 @@ test('a configured resume must exist and be a PDF', () => {
   assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
 });
 
-test('a configured portrait must exist, and every project has its artwork in both themes', () => {
+test('the portrait and all project media exist, and dataset images carry their credit', () => {
   const photo = content.match(/photo: (null|'([^']+)')/);
   assert.ok(photo, 'profile.photo is declared');
   if (photo[1] !== 'null') assert.ok(fs.statSync('public' + photo[2]).size > 0);
-  const slugs = ['enset', ...[...content.matchAll(/^    slug: '([^']+)'/gm)].map(m => m[1])];
-  assert.ok(slugs.length > 1);
-  for (const slug of slugs) for (const theme of ['night', 'day']) assert.ok(fs.existsSync(`public/art/work/${slug}-${theme}.webp`), `${slug} ${theme}`);
+  const files = [...content.matchAll(/'(\/work\/[^']+)'/g)].map(m => m[1]);
+  assert.ok(files.length > 0);
+  for (const f of files) assert.ok(fs.statSync('public' + f).size > 0, f);
+  // MOT17 and MVTec AD are shared under CC BY-NC-SA, which requires attribution.
+  for (const slug of ['mot-tracker', 'edge-anomaly-inspector']) {
+    const start = content.indexOf(`slug: '${slug}'`);
+    assert.match(content.slice(start, content.indexOf('diagram:', start)), /credit: \{ text: 'Adapted from [^']+CC BY-NC-SA/, slug);
+  }
 });

@@ -90,3 +90,13 @@ Requested by the owner: a more professional portfolio with Blender artwork and t
 - **Work cards and case studies.** One Blender scene per project (`blender/work.py`) replaces the flat drawings, and also heads each case study. These are illustrations, not screenshots or data.
 - **Portrait.** The owner supplied the photo in chat (400 × 400) and asked for it on the site, which replaces the earlier decision not to use a profile photo. It is cropped to 4:5 and otherwise unchanged. It appears in the hero, the social card and the structured data.
 - **Unchanged rules.** No GPA, phone number, PhD or study results; the resume stays on request.
+
+## Professional redesign — 29 December 2026
+
+Requested by the owner, who found the 3D version childish: a more professional site, with the photo in a circle. No facts, figures or claims were added.
+
+- **Removed.** All Blender artwork and its scripts, the dot field, scrolling tool strip, count-up numbers, meters, pulsing dots, clock, progress bar, pointer spotlight and scroll reveals. They remain in the git history.
+- **Portrait.** The owner's photo in a plain circle. Its black background was extended so the head has room; the person is unchanged.
+- **Project images.** Real output replaces the illustrations. The tracker clip and still are adapted from MOT17-04 (CC BY-NC-SA 3.0) and the inspector figures from MVTec AD (CC BY-NC-SA 4.0). Both come from the owner's public repositories and are credited on the page. These licences are non-commercial. The Hope Lounge image is a screenshot of the public demo, taken on 29 December. Projects without a public image are listed as text.
+- **Speed in the tracker clip.** The overlay reads about 23 FPS, while the README's benchmark median is 53 FPS with the smallest detector. The captions say so.
+- **Unchanged rules.** No GPA, phone number, PhD or study results; no enset images; the resume stays on request.

@@ -10,8 +10,3 @@ test-results/
 
 .next-redesign/
 .DS_Store
-
-# Blender: local environment and raw renders
-.venv/
-/out/
-__pycache__/

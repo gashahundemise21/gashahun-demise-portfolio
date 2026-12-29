@@ -1,15 +1,12 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Database, Gauge, Layers, Mail, ScanEye } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Github, Linkedin } from '@/components/BrandIcons';
-import { availability, capabilities, education, enset, experience, hero, process, profile, projects, signal, skills, toolStrip } from '@/lib/content';
+import { availability, capabilities, education, enset, experience, hero, process, profile, projects, signal, skills } from '@/lib/content';
+import { MediaCredit } from '@/components/MediaCredit';
 import { SoonButton } from '@/components/SoonButton';
 import { ResumeLink } from '@/components/ResumeLink';
 import { TrackedLink } from '@/components/TrackedLink';
-import { HeroField } from '@/components/HeroField';
-import { HeroStage } from '@/components/HeroStage';
-import { WorkArt } from '@/components/WorkArt';
-import { CountUp } from '@/components/CountUp';
-import { LocalTime } from '@/components/LocalTime';
 import { siteUrl } from '@/lib/site';
 
 export const metadata = { alternates: { canonical: '/' } };
@@ -28,184 +25,167 @@ const personSchema = {
   sameAs: [profile.github, profile.linkedin],
 };
 
-const ICONS = [ScanEye, Gauge, Database, Layers];
-const TONES = ['var(--accent)', 'var(--coral)', 'var(--amber)', 'var(--blue)'];
-const pad = (n: number) => String(n).padStart(2, '0');
-const order = (i: number) => ({ '--i': i } as React.CSSProperties);
-
-function SectionHead({ id, index, label, title, accent, lede }: { id: string; index: string; label: string; title: string; accent?: string; lede?: string }) {
+function SectionHead({ id, title, lede }: { id: string; title: string; lede?: string }) {
   return (
-    <header className="section-head" data-reveal>
-      <div>
-        <p className="label"><span className="idx">[{index}]</span> {label}</p>
-        <h2 id={id + '-title'}>{title}{accent && <> <em>{accent}</em></>}</h2>
-      </div>
-      {lede && <p className="lede">{lede}</p>}
+    <header className="section-head">
+      <h2 id={id + '-title'}>{title}</h2>
+      {lede && <p>{lede}</p>}
     </header>
   );
 }
 
 export default function Home() {
   const featured = projects.filter(p => p.featured);
+  const shown = featured.filter(p => p.media);
+  const listed = featured.filter(p => !p.media);
   const now = experience.filter(j => j.current);
   return (
     <main id="main">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
 
-      <section className="hero" aria-labelledby="hero-title">
-        <HeroField />
-        <div className="wrap hero-inner">
-          <div className="hero-copy">
-            <p className="hero-meta">
-              <span className="meta-item"><span className="live" aria-hidden="true" />{hero.eyebrow}</span>
-              <span className="meta-item">Addis Ababa <LocalTime /></span>
-            </p>
-            <h1 id="hero-title">{profile.name}</h1>
-            <p className="statement">{hero.statement[0]} <em>{hero.statement[1]}</em> {hero.statement[2]}</p>
-            <p className="hero-sub">{hero.sub}</p>
-            <div className="actions">
-              <TrackedLink event="email" className="button primary" href={'mailto:' + profile.email}>Email me <ArrowRight size={16} aria-hidden="true" /></TrackedLink>
-              <a className="button secondary" href="#work">See the work <ArrowRight size={16} aria-hidden="true" /></a>
-            </div>
+      <section className="hero wrap" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <p className="hero-role">{hero.eyebrow}</p>
+          <h1 id="hero-title">{profile.name}</h1>
+          <p className="statement">{hero.statement}</p>
+          <p className="hero-sub">{hero.sub}</p>
+          <div className="actions">
+            <TrackedLink event="email" className="button primary" href={'mailto:' + profile.email}>Email me</TrackedLink>
+            <ResumeLink />
+            <TrackedLink event="github" className="text-link" href={profile.github} target="_blank" rel="noopener noreferrer"><Github size={16} aria-hidden="true" />GitHub</TrackedLink>
+            <TrackedLink event="linkedin" className="text-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={16} aria-hidden="true" />LinkedIn</TrackedLink>
           </div>
-          <HeroStage photo={profile.photo} name={profile.name} />
-          <aside className="now-bar" aria-label="Currently">
-            <p className="label">Currently</p>
-            <ul>
-              {now.map(j => (
-                <li key={j.org}>
-                  <span className="now-org">{j.org}</span>
-                  <span className="now-role">{j.role}</span>
-                  <span className="now-mode">{j.mode}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="now-status"><span className="live" aria-hidden="true" />Open to ML, vision and AI-evaluation roles</p>
-          </aside>
         </div>
-        <div className="strip" aria-hidden="true">
-          <div className="strip-track">
-            {[0, 1].map(copy => (
-              <ul key={copy}>{toolStrip.map(t => <li key={t}>{t}</li>)}</ul>
+        {profile.photo && (
+          <Image className="portrait" src={profile.photo} alt={'Portrait of ' + profile.name} width={436} height={436} sizes="(min-width: 901px) 300px, 132px" priority />
+        )}
+        <aside className="now" aria-label="Currently">
+          <dl>
+            {now.map(j => (
+              <div key={j.org}><dt>{j.org}</dt><dd>{j.role}<span>{j.mode}</span></dd></div>
             ))}
-          </div>
-        </div>
+            <div><dt>Open to</dt><dd>{availability[0][1]}</dd></div>
+          </dl>
+        </aside>
       </section>
 
       <section id="signal" className="section wrap" aria-labelledby="signal-title">
-        <SectionHead id="signal" index="01" label="Signal" title="Track record" lede="Results from shipped work, plus the frontier-AI teams I build evaluations for." />
-        <ul className="stats">
-          {signal.map((s, i) => (
-            <li key={s.label} data-reveal style={order(i)}>
-              <p className="stat-value">{s.prefix && <small>{s.prefix}</small>}<CountUp value={s.value} /></p>
-              {s.fill !== undefined
-                ? <span className="meter" aria-hidden="true"><span style={{ '--fill': s.fill } as React.CSSProperties} /></span>
-                : <span className="meter count" aria-hidden="true">{[0, 1].map(k => <span key={k} />)}</span>}
-              <p className="stat-label">{s.label}</p>
-              <p className="stat-source">{s.source}</p>
-            </li>
-          ))}
-        </ul>
-        <p className="footnote" data-reveal>Project figures are self-reported.</p>
-      </section>
-
-      <section id="skills" className="section wrap" aria-labelledby="skills-title">
-        <SectionHead id="skills" index="02" label="Capabilities" title="What I" accent="build" lede="Vision models, the tests that judge them, the data they learn from, and the apps that put them to work." />
-        <ol className="cards four">
-          {capabilities.map((c, i) => {
-            const Icon = ICONS[i];
-            return (
-              <li key={c.title} className="card capability spot" data-reveal style={{ '--tone': TONES[i], '--i': i } as React.CSSProperties}>
-                <div className="cap-top"><span className="cap-icon"><Icon size={20} aria-hidden="true" /></span><span className="card-idx">{pad(i + 1)}</span></div>
-                <h3>{c.title}</h3>
-                <p>{c.text}</p>
-                <ul className="tags">{c.tags.map(t => <li key={t}>{t}</li>)}</ul>
-              </li>
-            );
-          })}
-        </ol>
-        <details className="toolkit" data-reveal>
-          <summary>Full toolkit <span>{skills.reduce((n, s) => n + s.items.length, 0)} tools</span></summary>
-          <dl>
-            {skills.map(s => (
-              <div key={s.group}><dt>{s.group}</dt><dd>{s.items.join(' · ')}</dd></div>
-            ))}
-          </dl>
-        </details>
-      </section>
-
-      <section id="experience" className="section wrap" aria-labelledby="experience-title">
-        <SectionHead id="experience" index="03" label="Experience" title="Research and" accent="evaluation" lede="In-house research at a national AI institute, plus remote contracts on frontier-model training and evaluation." />
-        <ol className="timeline">
-          {experience.map((job, i) => (
-            <li key={job.org} className={job.current ? 'tl current' : 'tl'} data-reveal style={order(i)}>
-              <div className="tl-when">
-                <span className="tl-dot" aria-hidden="true" />
-                <span className="tl-period">{job.period}</span>
-                {job.current && <span className="now">Now</span>}
-              </div>
-              <div className="tl-head">
-                <h3>{job.org}</h3>
-                <p className="job-role">{job.role}</p>
-                <p className="job-mode">{job.mode}</p>
-              </div>
-              <div className="tl-body">
-                <p>{job.summary}</p>
-                <ul className="tags">{job.tools.map(t => <li key={t}>{t}</li>)}</ul>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <div id="education" className="education" data-reveal>
-          <h3 className="minor">Education &amp; certifications</h3>
-          <ul>
-            {education.map(e => (
-              <li key={e.title}>
-                <span className="edu-title">{e.title}</span>
-                <span className="edu-org">{e.org}</span>
-                <span className="edu-note">{e.note}</span>
-                <span className="edu-period">{e.period}</span>
+        <SectionHead id="signal" title="Track record" lede="Results from shipped work, plus the frontier-AI teams I build evaluations for." />
+        <div className="section-body">
+          <ul className="stats">
+            {signal.map(s => (
+              <li key={s.label}>
+                <p className="stat-value">{s.prefix && <small>{s.prefix} </small>}{s.value}</p>
+                <p className="stat-label">{s.label}</p>
+                <p className="stat-source">{s.source}</p>
               </li>
             ))}
           </ul>
+          <p className="footnote">Project figures are self-reported.</p>
         </div>
       </section>
 
-      <section id="work" className="section wrap" aria-labelledby="work-title">
-        <SectionHead id="work" index="04" label="Selected work" title="Shipped" accent="systems" lede="One study in preparation and seven builds: computer vision, client, university, tooling and open source." />
-        <ol className="cards three">
-          <li id="research" className="card work research spot" data-reveal style={{ '--tone': TONES[0], '--i': 0 } as React.CSSProperties}>
-            <WorkArt slug="enset" />
-            <div className="work-body">
-              <p className="card-idx">01 <span>{enset.kind}</span></p>
-              <h3>{enset.short}</h3>
-              <p>{enset.question} {enset.teaser}</p>
-              <p className="work-foot"><span className="chip">{enset.period}</span>
-                <SoonButton className="text-link">See the full study <ArrowRight size={15} aria-hidden="true" /></SoonButton>
-              </p>
-            </div>
-          </li>
-          {featured.map((p, i) => (
-            <li key={p.slug} className={p.wide ? 'card work spot wide' : 'card work spot'} data-reveal style={{ '--tone': TONES[(i + 1) % 4], '--i': (i + 1) % 3 } as React.CSSProperties}>
-              <WorkArt slug={p.slug} />
-              <div className="work-body">
-                <p className="card-idx">{pad(i + 2)} <span>{p.kind}</span></p>
-                <h3><Link className="stretch" href={'/projects/' + p.slug}>{p.name}</Link></h3>
+      <section id="skills" className="section wrap" aria-labelledby="skills-title">
+        <SectionHead id="skills" title="What I build" lede="Vision models, the tests that judge them, the data they learn from, and the apps that put them to work." />
+        <div className="section-body">
+          <ul className="capabilities">
+            {capabilities.map(c => (
+              <li key={c.title}>
+                <h3>{c.title}</h3>
+                <p>{c.text}</p>
+                <p className="tools">{c.tags.join(', ')}</p>
+              </li>
+            ))}
+          </ul>
+          <details className="toolkit">
+            <summary>Full toolkit</summary>
+            <dl>
+              {skills.map(s => (
+                <div key={s.group}><dt>{s.group}</dt><dd>{s.items.join(', ')}</dd></div>
+              ))}
+            </dl>
+          </details>
+        </div>
+      </section>
+
+      <section id="experience" className="section wrap" aria-labelledby="experience-title">
+        <SectionHead id="experience" title="Experience" lede="In-house research at a national AI institute, plus remote contracts on frontier-model training and evaluation." />
+        <div className="section-body">
+          <ol className="jobs">
+            {experience.map(job => (
+              <li key={job.org}>
+                <p className="job-when">{job.period}</p>
+                <div>
+                  <h3>{job.role}</h3>
+                  <p className="job-org">{job.org}<span>{job.mode}</span></p>
+                  <p>{job.summary}</p>
+                  <p className="tools">{job.tools.join(', ')}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div id="education" className="education">
+            <h3>Education and certifications</h3>
+            <ul>
+              {education.map(e => (
+                <li key={e.title}>
+                  <span className="job-when">{e.period}</span>
+                  <span><strong>{e.title}</strong><span className="edu-org">{e.org}{e.note !== 'Degree' && ', ' + e.note.toLowerCase()}</span></span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="work" className="section wrap stacked" aria-labelledby="work-title">
+        <SectionHead id="work" title="Selected work" lede="One study in preparation and seven builds: computer vision, client, university, tooling and open source." />
+        <div className="section-body wide">
+          <article id="research" className="study">
+            <p className="kind">{enset.kind}</p>
+            <h3>{enset.title}</h3>
+            <p>{enset.teaser}</p>
+            <p className="study-foot">
+              <span>{enset.role}, {enset.period}</span>
+              <SoonButton className="text-link">See the full study <ArrowRight size={16} aria-hidden="true" /></SoonButton>
+            </p>
+          </article>
+          {shown.map(p => (
+            <article key={p.slug} className="feature">
+              <figure>
+                <Image src={p.media!.card} alt={p.media!.alt} width={1280} height={800} sizes="(min-width: 901px) 660px, 100vw" />
+                <figcaption>{p.media!.caption} <MediaCredit credit={p.media!.credit} /></figcaption>
+              </figure>
+              <div className="feature-copy">
+                <p className="kind">{p.kind}{p.period && <span>{p.period}</span>}</p>
+                <h3><Link href={'/projects/' + p.slug}>{p.name}</Link></h3>
                 <p>{p.summary}</p>
-                <p className="work-foot"><span className="chip">{p.period ?? p.credit}</span><span className="work-go">Case study <ArrowUpRight size={16} aria-hidden="true" /></span></p>
+                <p className="tools">{p.stack.slice(0, 5).join(', ')}</p>
+                <Link className="text-link" href={'/projects/' + p.slug} aria-label={'Case study: ' + p.name}>Case study <ArrowRight size={16} aria-hidden="true" /></Link>
               </div>
-            </li>
+            </article>
           ))}
-        </ol>
-        <Link className="text-link more" href="/projects">All projects and case studies <ArrowRight size={15} aria-hidden="true" /></Link>
+          <ul className="rows">
+            {listed.map(p => (
+              <li key={p.slug}>
+                <Link href={'/projects/' + p.slug}>
+                  <span className="row-name">{p.name}</span>
+                  <span className="row-text">{p.summary}</span>
+                  <span className="row-note">{p.period ?? p.credit}</span>
+                  <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link className="text-link more" href="/projects">All projects <ArrowRight size={16} aria-hidden="true" /></Link>
+        </div>
       </section>
 
       <section id="process" className="section wrap" aria-labelledby="process-title">
-        <SectionHead id="process" index="05" label="Process" title="Measure first," accent="then build" />
-        <ol className="steps">
-          {process.map((s, i) => (
-            <li key={s.step} data-reveal style={order(i)}>
-              <span className="step-dot">{pad(i + 1)}</span>
+        <SectionHead id="process" title="How I work" lede="Measure first, then build." />
+        <ol className="section-body steps">
+          {process.map(s => (
+            <li key={s.step}>
               <h3>{s.step}</h3>
               <p>{s.text}</p>
             </li>
@@ -215,20 +195,15 @@ export default function Home() {
 
       <section id="contact" className="contact" aria-labelledby="contact-title">
         <div className="wrap contact-inner">
-          <div data-reveal>
-            <p className="label"><span className="idx">[06]</span> Next step</p>
-            <h2 id="contact-title">Have a model to test, or a vision problem to <em>solve</em>?</h2>
-            <p className="lede">Send me the problem and what success looks like.</p>
+          <div>
+            <h2 id="contact-title">Have a model to test, or a vision problem to solve?</h2>
+            <p>Send me the problem and what success looks like.</p>
             <div className="actions">
-              <TrackedLink event="email" className="button primary" href={'mailto:' + profile.email}><Mail size={16} aria-hidden="true" />{profile.email}</TrackedLink>
-              <ResumeLink className="button secondary" />
-            </div>
-            <div className="actions social">
-              <TrackedLink event="github" className="text-link" href={profile.github} target="_blank" rel="noopener noreferrer"><Github size={15} aria-hidden="true" />GitHub</TrackedLink>
-              <TrackedLink event="linkedin" className="text-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={15} aria-hidden="true" />LinkedIn</TrackedLink>
+              <TrackedLink event="email" className="button primary" href={'mailto:' + profile.email}>{profile.email}</TrackedLink>
+              <ResumeLink />
             </div>
           </div>
-          <dl className="facts" data-reveal style={order(1)}>
+          <dl className="facts">
             {availability.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
         </div>

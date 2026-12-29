@@ -8,7 +8,7 @@ Use Node 22+ and npm. `npm ci`, then `npm run dev`. Validation: `npm run lint`, 
 
 ## Content and evidence
 
-All copy and data live in `lib/content.ts`; pages and components only render it. To show a portrait in the hero, put the file in `public/` and set `profile.photo` (for example `'/portrait.jpg'`); a 4:5 crop of at least 900 px wide works best. See AUDIT.md for sources.
+All copy and data live in `lib/content.ts`; pages and components only render it. The portrait is a square photo in `public/`, set by `profile.photo` and shown in a circle; at least 640 px wide works best (the current one comes from a 400 px original). Give a new photo a new file name, because image caches keep the old one. A project's `media` holds its real screenshot or model output, with the credit its licence requires; projects without `media` are listed as text. See AUDIT.md for sources.
 The enset study is unpublished: the site shows only its title and a teaser, and every "see the study" control opens an "It will be opened soon" popover (`components/SoonButton.tsx`). Keep results out of the source until the paper is public.
 `profile.resume` is `null` because the previous PDF was removed from `public/resume/`. The site then offers
 "Request resume" by email. To publish a resume, add the approved PDF under `public/resume/` and set the path.
@@ -33,19 +33,15 @@ Official guide: https://vercel.com/docs/analytics/quickstart
 - `app/research/page.tsx`: a no-index "coming soon" placeholder for the unpublished study.
 - `app/projects/[slug]/page.tsx`: case studies (problem → approach → architecture → implementation → challenges → results → lessons).
 - `components/SystemDiagram.tsx`: architecture lanes drawn from each project's documentation.
-- `app/globals.css`: Day and Night design tokens (Night shares its teal and coral with the GitHub profile artwork), responsive and reduced-motion styles. Space Grotesk (headings), Inter (body) and JetBrains Mono (labels), all OFL, are self-hosted through `next/font`.
+- `app/globals.css`: Day and Night design tokens (neutral greys and one green accent), layout, responsive and reduced-motion styles. Inter (OFL) is the only typeface, self-hosted through `next/font`.
 - `lib/theme.ts`, `components/ThemeToggle.tsx`: Day / Night switch. Without a stored choice the site follows the system theme; a small script in `<head>` sets `data-theme` before first paint, so there is no flash.
-- `components/HeroStage.tsx`, `lib/stage.ts`: the hero sculpture, a turntable of 21 stills per theme rendered in Blender. Every visitor gets one still; with a mouse, a wide screen and motion allowed, the other frames load after the page and the sculpture turns to follow the pointer.
-- `components/WorkArt.tsx`, `components/ThemedArt.tsx`: one Blender scene per project, in Day and Night versions. Decorative illustrations, not data. Browsers download only the active theme.
-- `components/HeroField.tsx`: the canvas dot field behind the hero; it pauses off-screen and draws one still frame under reduced motion.
-- `blender/`: the scripts that build and render all of this artwork. See `blender/README.md`.
-- `components/Effects.tsx`, `components/CountUp.tsx`: scroll reveals (`data-reveal`), the pointer spotlight on cards, and the track-record count-up. Reveals only hide content when the `<head>` script has added the `js` class, and everything shows at once under reduced motion.
-- `components/LocalTime.tsx`, `components/ScrollProgress.tsx`: Addis Ababa clock and the reading-progress bar.
+- `components/MediaCredit.tsx`: source and licence line under images adapted from a public dataset.
+- `public/work/`: project media. The tracker clip and inspector figures come from those projects' public repositories; the Hope Lounge image is a screenshot of the public demo.
 - `next.config.ts`: security headers and redirects from the old `/skills`, `/experience`, `/education` and `/projects/enset` URLs.
-- `tests/content.test.mjs`: checks that no unpublished study figures, private links or credentials appear in the source.
+- `tests/content.test.mjs`: checks that no unpublished study figures, private links or credentials appear in the source, and that project media exist and dataset images are credited.
 - `tests/browser-check.mjs`: axe WCAG A/AA in Day and Night, the theme switch and its persistence, links, anchors, redirects, widths 360–1024, mobile menu, 404, OG image.
 
-No contact service, credentials, backend database, or owner dashboard is required. Email and social links provide contact options. The technical illustrations are conceptual graphics, not model output or application screenshots.
+No contact service, credentials, backend database, or owner dashboard is required. Email and social links provide contact options. Project images are real model output or application screenshots; the architecture figures are drawn from documentation.
 
 ## Dependency audit
 

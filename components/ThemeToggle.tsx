@@ -32,8 +32,8 @@ export function ThemeToggle() {
     <div className="theme-toggle" role="group" aria-label="Colour theme">
       {options.map(([value, label, Icon]) => (
         <button key={value} type="button" aria-pressed={theme === value} onClick={() => applyTheme(value, true)}>
-          <Icon size={14} aria-hidden="true" />
-          <span className="theme-label">{label}</span>
+          <Icon size={16} aria-hidden="true" />
+          <span className="sr-only">{label}</span>
         </button>
       ))}
     </div>
