@@ -64,10 +64,28 @@ try {
   assert.ok(await stripMoves() > 10, 'tool strip moves');
   await page.locator('.strip').hover();
   assert.ok(await stripMoves() > 10, 'tool strip keeps moving under the mouse');
+  // Names: with the mouse at rest, only the logo passing under it shows its name.
+  const spot = await page.locator('.strip').boundingBox(), restX = spot.x + spot.width / 2;
+  const seen = await page.evaluate(async x => {
+    const names = [];
+    for (let i = 0; i < 30; i++) {
+      const on = [...document.querySelectorAll('.strip .named')], box = on[0]?.getBoundingClientRect();
+      names.push(on.length === 1 && box.left <= x + 3 && box.right >= x - 3 ? on[0].textContent : null);
+      await new Promise(r => setTimeout(r, 120));
+    }
+    return names;
+  }, restX);
+  assert.ok(!seen.includes(null), 'the logo under the mouse shows its name: ' + seen);
+  assert.ok(new Set(seen).size > 1, 'the name follows the logos: ' + seen);
   await page.locator('.strip').click();
   assert.equal(await stripMoves(), 0, 'a click pauses the tool strip');
   await page.locator('.strip').click();
   assert.ok(await stripMoves() > 10, 'a second click restarts it');
+  await page.mouse.move(restX, spot.y - 200);
+  await page.waitForTimeout(100);
+  assert.equal(await page.locator('.strip .named').count(), 0, 'no name once the mouse has left');
+  const names = await page.locator('.strip ul:first-child span').allTextContents();
+  assert.equal(new Set(names).size, 31, 'every logo has its own name');
 
   // Logos: every visible one loads, near-black marks swap with the theme, and the names are in the open toolkit.
   const shown = () => page.locator('.strip ul:first-child img:visible').evaluateAll(l => l.map(i => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 })));
@@ -222,7 +240,7 @@ try {
   fs.writeFileSync(outputDir + '/opengraph.png', await image.body());
   for (const route of ['/sitemap.xml', '/robots.txt', '/icon.svg']) assert.equal((await page.request.get(base + route)).status(), 200, route);
   assert.deepEqual(errors, []);
-  console.log('PASS: 11 routes × Day/Night (system theme) with axe WCAG A/AA; theme switch and persistence; tool strip; logos; skill map tour; section markers; password generator demo; scroll reveal (and none under reduced motion); withheld figures absent from rendered pages; internal links and anchors; legacy redirects; resume/contact; 4 widths × 3 pages without overflow; mobile menu; reduced motion; 404; skip link; OG image; sitemap; robots; no page errors.');
+  console.log('PASS: 11 routes × Day/Night (system theme) with axe WCAG A/AA; theme switch and persistence; tool strip and names on hover; logos; skill map tour; section markers; password generator demo; scroll reveal (and none under reduced motion); withheld figures absent from rendered pages; internal links and anchors; legacy redirects; resume/contact; 4 widths × 3 pages without overflow; mobile menu; reduced motion; 404; skip link; OG image; sitemap; robots; no page errors.');
 } finally {
   await browser.close();
 }

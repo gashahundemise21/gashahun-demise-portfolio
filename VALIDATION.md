@@ -107,3 +107,9 @@ Vercel analytics is active. The real dashboard was observed with 1 visitor and 2
 - `npm run lint`, `npm run typecheck`, `npm test` (10), `npm run build`: pass. A new test checks that every skill named in `lib/logos.ts` exists and that every logo file is present and used.
 - `npm run test:browser`: every check passes, run in parallel parts with Chromium, with zero axe WCAG A/AA violations on 11 routes in both themes. New checks: every logo in the strip loads, Day and Night show the right files, and the toolkit lists every name.
 - Screenshots reviewed in Night at 390 and 1366 px and in Day at 1366 px.
+
+## Names in the moving strip — 29 December 2026
+
+- `npm run lint`, `npm run typecheck`, `npm test` (10), `npm run build`: pass.
+- `npm run test:browser`: every check passes, run in parallel parts with Chromium. New checks: with the mouse at rest, only the logo passing under it shows its name; the name changes as the logos pass; no name stays after the mouse leaves; all 31 logos have their own name.
+- Touch at 390 px, by script: a tap pauses the strip and shows the name, a tap on another logo shows that one, and a second tap on it starts the strip again.

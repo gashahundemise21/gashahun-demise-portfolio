@@ -19,5 +19,5 @@ export const logosOf = (skill: string) => LOGOS[skill] ?? [];
 export const hasNight = (file: string) => NIGHT.has(file);
 export const logoSrc = (file: string, night: boolean) => '/logos/' + (night && NIGHT.has(file) ? file.replace('.svg', '-night.svg') : file);
 
-/** Every logo once, in the order of the toolkit. */
-export const allLogos = skills.flatMap(s => s.items.flatMap(logosOf));
+/** Every logo once with its own name, in the order of the toolkit. 'Git / GitHub' gives two: Git and GitHub. */
+export const allLogos = skills.flatMap(s => s.items.flatMap(skill => logosOf(skill).map((file, i) => ({ file, name: skill.split(/ [/·] /)[i] }))));

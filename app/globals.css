@@ -248,8 +248,11 @@ strong { font-weight: 700; color: var(--ink); }
 .strip-track { display: flex; width: max-content; animation: marquee 28s linear infinite; will-change: transform; }
 .strip.paused .strip-track { animation-play-state: paused; }
 .strip ul { display: flex; }
-.strip li { flex-shrink: 0; padding: 14px 58px 14px 0; }
-.strip img { display: block; width: 34px; height: 34px; object-fit: contain; }
+.strip li { position: relative; flex-shrink: 0; padding: 14px 29px; }
+.strip img { display: block; width: 34px; height: 34px; object-fit: contain; transition: transform .2s; }
+.strip span { position: absolute; bottom: 5px; left: 50%; transform: translate(-50%, 5px); opacity: 0; font-family: var(--mono); font-size: 0.7rem; line-height: 1.2; white-space: nowrap; color: var(--ink); transition: opacity .2s, transform .2s; }
+.strip .named img { transform: translateY(-9px); }
+.strip .named span { opacity: 1; transform: translate(-50%, 0); }
 /* Near-black logos have a lighter file for Night. */
 [data-theme='light'] .strip .night-only, :root:not([data-theme='light']) .strip .day-only { display: none; }
 

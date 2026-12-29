@@ -96,3 +96,7 @@ Requested by the owner. A working demo on the Secure Password Generator page, wr
 ## Tool logos — 29 December 2026
 
 Requested by the owner: logos in place of the framework names, with the names in the toolkit. The moving strip and the skill map now show logos; the "Full toolkit" is open by default and lists every name. No skill was added or removed. Methods (for example transfer learning), SQL, REST APIs and CI/CD have no single logo and keep their names in the map, as do TensorFlow Lite (its logo is not in the sets used) and Django REST Framework (its logo cannot be read when small). Logos: Devicon (MIT), the same set as the owner's GitHub profile, and Simple Icons (CC0) for ONNX.
+
+## Names in the moving strip — 29 December 2026
+
+Requested by the owner: show a tool's name when the mouse is over its logo in the moving strip, as in the skill map. Names come from `skills`; nothing was added.
